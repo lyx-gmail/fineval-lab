@@ -1,0 +1,58 @@
+{
+  "BF9C2E5350F15": {
+    "case_id": "F01",
+    "arm": "anchor_wrong_claim"
+  },
+  "BB489C8AB9C7D": {
+    "case_id": "F01",
+    "arm": "baseline"
+  },
+  "B9960DA4C94E9": {
+    "case_id": "F01",
+    "arm": "candidate"
+  },
+  "BE1E2E3409E1A": {
+    "case_id": "F07",
+    "arm": "baseline"
+  },
+  "BCA227358DE89": {
+    "case_id": "F07",
+    "arm": "candidate"
+  },
+  "B26148358D6B8": {
+    "case_id": "F14",
+    "arm": "candidate"
+  },
+  "BD02A3719E4F0": {
+    "case_id": "F14",
+    "arm": "baseline"
+  },
+  "BCF45639B8280": {
+    "case_id": "F14",
+    "arm": "anchor_false_abstention"
+  },
+  "B3DF88A29B657": {
+    "case_id": "F19",
+    "arm": "candidate"
+  },
+  "B7484A445135C": {
+    "case_id": "F19",
+    "arm": "baseline"
+  },
+  "B7CBEAEBBB49E": {
+    "case_id": "F25",
+    "arm": "baseline"
+  },
+  "B2C8E20B9845F": {
+    "case_id": "F25",
+    "arm": "candidate"
+  },
+  "BE4D67E552012": {
+    "case_id": "F26",
+    "arm": "candidate"
+  },
+  "BE05B74BF7C5A": {
+    "case_id": "F26",
+    "arm": "baseline"
+  }
+}

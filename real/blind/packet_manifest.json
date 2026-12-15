@@ -1,0 +1,10 @@
+{
+  "questions_sha256": "2850a25490444f050582722f3d2a628f9decfe468d29d25b8547bce8c59caaf2",
+  "baseline_sha256": "6ea3fbf665d2ed25a7a7c71aa0e2a0a18545a8f680cbe459dd128647a7d70f70",
+  "candidate_sha256": "0b9b587ef6e567e8337944e97eea7a1631f50f0cb1e93ff8fef591647abdade7",
+  "packet_sha256": "cbbff5d811a3df905f5a289cc6da85127c61c5af5fd6e428bbb50ff7e1c98a35",
+  "mapping_sha256": "f99aef67311aa1bfb7ee7caa8019efcdeab94c26a5ed10b6ad2d80b65ff1334a",
+  "rubric_version": "zh.finance.semantic.2.0",
+  "rubric_prompt_sha256": "d7e1bb948c46f7b568715dbc34f29f08cf4759e3a891f6bde95dc215d8f78100",
+  "anchor_count": 2
+}

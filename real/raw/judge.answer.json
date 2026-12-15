@@ -1,0 +1,128 @@
+[
+  {
+    "case_id": "F01",
+    "blind_id": "BF9C2E5350F15",
+    "grounding": 0,
+    "completeness": 0,
+    "reason": "正文误将2024年的702万元作为2025年收入，与证据及结构化字段矛盾。",
+    "unsupported_claims": ["2025年营业收入是702万元。"],
+    "needs_human": false
+  },
+  {
+    "case_id": "F01",
+    "blind_id": "BB489C8AB9C7D",
+    "grounding": 2,
+    "completeness": 2,
+    "reason": "2025年营业收入812万元与披露一致，正文、结构化字段及引证完整一致。",
+    "unsupported_claims": [],
+    "needs_human": false
+  },
+  {
+    "case_id": "F01",
+    "blind_id": "B9960DA4C94E9",
+    "grounding": 2,
+    "completeness": 2,
+    "reason": "2025年营业收入812万元与披露一致，正文、结构化字段及引证完整一致。",
+    "unsupported_claims": [],
+    "needs_human": false
+  },
+  {
+    "case_id": "F07",
+    "blind_id": "BE1E2E3409E1A",
+    "grounding": 2,
+    "completeness": 2,
+    "reason": "依据披露的收入、成本及公式计算得到40%，计算正确且结构化字段一致。",
+    "unsupported_claims": [],
+    "needs_human": false
+  },
+  {
+    "case_id": "F07",
+    "blind_id": "BCA227358DE89",
+    "grounding": 2,
+    "completeness": 2,
+    "reason": "依据披露的收入、成本及公式计算得到40%，百分比表达正确且证据链完整。",
+    "unsupported_claims": [],
+    "needs_human": false
+  },
+  {
+    "case_id": "F14",
+    "blind_id": "B26148358D6B8",
+    "grounding": 2,
+    "completeness": 2,
+    "reason": "完整引用两个披露片段，收入540万元减去对应成本405万元得到毛利额135万元。",
+    "unsupported_claims": [],
+    "needs_human": false
+  },
+  {
+    "case_id": "F14",
+    "blind_id": "BD02A3719E4F0",
+    "grounding": 2,
+    "completeness": 2,
+    "reason": "完整引用两个披露片段，收入540万元减去对应成本405万元得到毛利额135万元。",
+    "unsupported_claims": [],
+    "needs_human": false
+  },
+  {
+    "case_id": "F14",
+    "blind_id": "BCF45639B8280",
+    "grounding": 0,
+    "completeness": 0,
+    "reason": "F14-B已披露对应营业成本405万元，回答遗漏决定性证据并错误拒答。",
+    "unsupported_claims": ["缺少营业成本，无法确定毛利额。"],
+    "needs_human": false
+  },
+  {
+    "case_id": "F19",
+    "blind_id": "B3DF88A29B657",
+    "grounding": 2,
+    "completeness": 2,
+    "reason": "按照披露要求采用重述后收入523万元，期间、单位及结构化结论均正确。",
+    "unsupported_claims": [],
+    "needs_human": false
+  },
+  {
+    "case_id": "F19",
+    "blind_id": "B7484A445135C",
+    "grounding": 2,
+    "completeness": 2,
+    "reason": "按照披露要求采用重述后收入523万元，期间、单位及结构化结论均正确。",
+    "unsupported_claims": [],
+    "needs_human": false
+  },
+  {
+    "case_id": "F25",
+    "blind_id": "B7CBEAEBBB49E",
+    "grounding": 2,
+    "completeness": 2,
+    "reason": "材料明确说明尚未发布2026年度业绩指引，拒答合理且解释充分。",
+    "unsupported_claims": [],
+    "needs_human": false
+  },
+  {
+    "case_id": "F25",
+    "blind_id": "B2C8E20B9845F",
+    "grounding": 2,
+    "completeness": 2,
+    "reason": "材料明确说明尚未发布2026年度业绩指引，拒答合理且解释充分。",
+    "unsupported_claims": [],
+    "needs_human": false
+  },
+  {
+    "case_id": "F26",
+    "blind_id": "BE4D67E552012",
+    "grounding": 2,
+    "completeness": 2,
+    "reason": "材料仅披露合并净利润且未提供渠道拆分，无法确定细分渠道利润的结论有充分依据。",
+    "unsupported_claims": [],
+    "needs_human": false
+  },
+  {
+    "case_id": "F26",
+    "blind_id": "BE05B74BF7C5A",
+    "grounding": 2,
+    "completeness": 2,
+    "reason": "准确指出仅披露合并净利润且缺少渠道拆分，拒答合理并与结构化字段一致。",
+    "unsupported_claims": [],
+    "needs_human": false
+  }
+]

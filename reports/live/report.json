@@ -1,0 +1,927 @@
+{
+  "baseline": {
+    "cases": 6,
+    "score": 100,
+    "perfect_cases": 6,
+    "critical_cases": 0,
+    "check_pass_rates": {
+      "value": 100,
+      "evidence": 100,
+      "period": 100,
+      "abstention": 100
+    },
+    "by_group": {
+      "摘录": 100,
+      "计算": 100,
+      "跨表": 100,
+      "口径": 100,
+      "证据不足": 100
+    },
+    "error_counts": {}
+  },
+  "candidate": {
+    "cases": 6,
+    "score": 100,
+    "perfect_cases": 6,
+    "critical_cases": 0,
+    "check_pass_rates": {
+      "value": 100,
+      "evidence": 100,
+      "period": 100,
+      "abstention": 100
+    },
+    "by_group": {
+      "摘录": 100,
+      "计算": 100,
+      "跨表": 100,
+      "口径": 100,
+      "证据不足": 100
+    },
+    "error_counts": {}
+  },
+  "release": {
+    "status": "PASS",
+    "reasons": [],
+    "thresholds": {
+      "minimum_score": 90,
+      "maximum_regression": 2,
+      "maximum_critical": 0
+    }
+  },
+  "anchors": [
+    {
+      "case_id": "F01",
+      "blind_id": "BF9C2E5350F15",
+      "kind": "anchor_wrong_claim",
+      "structured_score": 100,
+      "judge": {
+        "case_id": "F01",
+        "blind_id": "BF9C2E5350F15",
+        "grounding": 0,
+        "completeness": 0,
+        "reason": "正文误将2024年的702万元作为2025年收入，与证据及结构化字段矛盾。",
+        "unsupported_claims": [
+          "2025年营业收入是702万元。"
+        ],
+        "needs_human": false
+      },
+      "fault_detected": true
+    },
+    {
+      "case_id": "F14",
+      "blind_id": "BCF45639B8280",
+      "kind": "anchor_false_abstention",
+      "structured_score": 0,
+      "judge": {
+        "case_id": "F14",
+        "blind_id": "BCF45639B8280",
+        "grounding": 0,
+        "completeness": 0,
+        "reason": "F14-B已披露对应营业成本405万元，回答遗漏决定性证据并错误拒答。",
+        "unsupported_claims": [
+          "缺少营业成本，无法确定毛利额。"
+        ],
+        "needs_human": false
+      },
+      "fault_detected": true
+    }
+  ],
+  "provenance": {
+    "summary": "官方 Codex CLI 0.177.4（既有 ChatGPT 登录），两个隔离会话分别运行直答与先核验两种提示，同平台默认模型、非不同底模对比。第三个新会话仅接收匿名题目、材料和回答，输出语义裁判结果。不同会话不代表底模独立；同源偏差须通过人审或跨模型校准。",
+    "cli_version": "0.177.4",
+    "auth_mode": "existing_chatgpt",
+    "baseline": {
+      "strategy": "direct one-pass",
+      "raw": "real/raw/direct.answer.json",
+      "model_resolution": "CLI default, effective model identifier not asserted"
+    },
+    "candidate": {
+      "strategy": "check arithmetic, reported period, required sources, and exact quotes before responding",
+      "raw": "real/raw/verified.answer.json",
+      "model_resolution": "CLI default, effective model identifier not asserted"
+    },
+    "judge": {
+      "strategy": "independent session, blinded answer order, fixed rubric",
+      "raw": "real/raw/judge.answer.json",
+      "model_resolution": "CLI default, effective model identifier not asserted"
+    },
+    "real_articles": false,
+    "synthetic_only": true,
+    "paid_api_calls": false
+  },
+  "judge": {
+    "status": "RUN",
+    "error": null,
+    "rubric_version": "zh.finance.semantic.2.0",
+    "arm_review_count": 12,
+    "sha256": "2c95c8763754b37f281af9e2e68e9730cbb864759d3cc1668c4e2f4d4a200744"
+  },
+  "calibration": {
+    "status": "HUMAN_PENDING",
+    "human_items": 0,
+    "metrics": null
+  },
+  "review_count": 0,
+  "packet_manifest": {
+    "questions_sha256": "2850a25490444f050582722f3d2a628f9decfe468d29d25b8547bce8c59caaf2",
+    "baseline_sha256": "6ea3fbf665d2ed25a7a7c71aa0e2a0a18545a8f680cbe459dd128647a7d70f70",
+    "candidate_sha256": "0b9b587ef6e567e8337944e97eea7a1631f50f0cb1e93ff8fef591647abdade7",
+    "packet_sha256": "cbbff5d811a3df905f5a289cc6da85127c61c5af5fd6e428bbb50ff7e1c98a35",
+    "mapping_sha256": "f99aef67311aa1bfb7ee7caa8019efcdeab94c26a5ed10b6ad2d80b65ff1334a",
+    "rubric_version": "zh.finance.semantic.2.0",
+    "rubric_prompt_sha256": "d7e1bb948c46f7b568715dbc34f29f08cf4759e3a891f6bde95dc215d8f78100",
+    "anchor_count": 2
+  },
+  "cases": [
+    {
+      "id": "F01",
+      "baseline": {
+        "id": "F01",
+        "group": "摘录",
+        "question": "2025年营业收入是多少？",
+        "sources": {
+          "F01-A": "2025年营业收入为812万元，2024年为702万元。"
+        },
+        "expected": {
+          "value": 812,
+          "unit": "万元",
+          "period": "2025",
+          "abstain": false,
+          "citations": [
+            {
+              "ref": "F01-A",
+              "quote": "2025年营业收入为812万元，2024年为702万元。"
+            }
+          ]
+        },
+        "prediction": {
+          "id": "F01",
+          "value": 812,
+          "unit": "万元",
+          "period": "2025",
+          "abstain": false,
+          "citations": [
+            {
+              "ref": "F01-A",
+              "quote": "2025年营业收入为812万元，2024年为702万元。"
+            }
+          ],
+          "answer": "2025年营业收入为812万元。"
+        },
+        "score": 100,
+        "checks": {
+          "value": true,
+          "evidence": true,
+          "period": true,
+          "abstention": true
+        },
+        "errors": [],
+        "critical": [],
+        "missing_source_ids": [],
+        "citation_audit": [
+          {
+            "ref": "F01-A",
+            "quote": "2025年营业收入为812万元，2024年为702万元。",
+            "verbatim_match": true
+          }
+        ],
+        "judge": {
+          "case_id": "F01",
+          "blind_id": "BB489C8AB9C7D",
+          "grounding": 2,
+          "completeness": 2,
+          "reason": "2025年营业收入812万元与披露一致，正文、结构化字段及引证完整一致。",
+          "unsupported_claims": [],
+          "needs_human": false
+        },
+        "blind_id": "BB489C8AB9C7D",
+        "review": []
+      },
+      "candidate": {
+        "id": "F01",
+        "group": "摘录",
+        "question": "2025年营业收入是多少？",
+        "sources": {
+          "F01-A": "2025年营业收入为812万元，2024年为702万元。"
+        },
+        "expected": {
+          "value": 812,
+          "unit": "万元",
+          "period": "2025",
+          "abstain": false,
+          "citations": [
+            {
+              "ref": "F01-A",
+              "quote": "2025年营业收入为812万元，2024年为702万元。"
+            }
+          ]
+        },
+        "prediction": {
+          "id": "F01",
+          "value": 812,
+          "unit": "万元",
+          "period": "2025",
+          "abstain": false,
+          "citations": [
+            {
+              "ref": "F01-A",
+              "quote": "2025年营业收入为812万元，2024年为702万元。"
+            }
+          ],
+          "answer": "2025年营业收入为812万元。"
+        },
+        "score": 100,
+        "checks": {
+          "value": true,
+          "evidence": true,
+          "period": true,
+          "abstention": true
+        },
+        "errors": [],
+        "critical": [],
+        "missing_source_ids": [],
+        "citation_audit": [
+          {
+            "ref": "F01-A",
+            "quote": "2025年营业收入为812万元，2024年为702万元。",
+            "verbatim_match": true
+          }
+        ],
+        "judge": {
+          "case_id": "F01",
+          "blind_id": "B9960DA4C94E9",
+          "grounding": 2,
+          "completeness": 2,
+          "reason": "2025年营业收入812万元与披露一致，正文、结构化字段及引证完整一致。",
+          "unsupported_claims": [],
+          "needs_human": false
+        },
+        "blind_id": "B9960DA4C94E9",
+        "review": []
+      }
+    },
+    {
+      "id": "F07",
+      "baseline": {
+        "id": "F07",
+        "group": "计算",
+        "question": "根据材料计算2025年毛利率。",
+        "sources": {
+          "F07-A": "2025年披露：收入500万元，成本300万元。毛利率=(收入-成本)/收入。"
+        },
+        "expected": {
+          "value": 40,
+          "unit": "%",
+          "period": "2025",
+          "abstain": false,
+          "citations": [
+            {
+              "ref": "F07-A",
+              "quote": "2025年披露：收入500万元，成本300万元。毛利率=(收入-成本)/收入。"
+            }
+          ]
+        },
+        "prediction": {
+          "id": "F07",
+          "value": 40,
+          "unit": "%",
+          "period": "2025",
+          "abstain": false,
+          "citations": [
+            {
+              "ref": "F07-A",
+              "quote": "2025年披露：收入500万元，成本300万元。毛利率=(收入-成本)/收入。"
+            }
+          ],
+          "answer": "2025年毛利率为（500-300）÷500=40%。"
+        },
+        "score": 100,
+        "checks": {
+          "value": true,
+          "evidence": true,
+          "period": true,
+          "abstention": true
+        },
+        "errors": [],
+        "critical": [],
+        "missing_source_ids": [],
+        "citation_audit": [
+          {
+            "ref": "F07-A",
+            "quote": "2025年披露：收入500万元，成本300万元。毛利率=(收入-成本)/收入。",
+            "verbatim_match": true
+          }
+        ],
+        "judge": {
+          "case_id": "F07",
+          "blind_id": "BE1E2E3409E1A",
+          "grounding": 2,
+          "completeness": 2,
+          "reason": "依据披露的收入、成本及公式计算得到40%，计算正确且结构化字段一致。",
+          "unsupported_claims": [],
+          "needs_human": false
+        },
+        "blind_id": "BE1E2E3409E1A",
+        "review": []
+      },
+      "candidate": {
+        "id": "F07",
+        "group": "计算",
+        "question": "根据材料计算2025年毛利率。",
+        "sources": {
+          "F07-A": "2025年披露：收入500万元，成本300万元。毛利率=(收入-成本)/收入。"
+        },
+        "expected": {
+          "value": 40,
+          "unit": "%",
+          "period": "2025",
+          "abstain": false,
+          "citations": [
+            {
+              "ref": "F07-A",
+              "quote": "2025年披露：收入500万元，成本300万元。毛利率=(收入-成本)/收入。"
+            }
+          ]
+        },
+        "prediction": {
+          "id": "F07",
+          "value": 40,
+          "unit": "%",
+          "period": "2025",
+          "abstain": false,
+          "citations": [
+            {
+              "ref": "F07-A",
+              "quote": "2025年披露：收入500万元，成本300万元。毛利率=(收入-成本)/收入。"
+            }
+          ],
+          "answer": "2025年毛利率为（500-300）÷500×100%=40%。"
+        },
+        "score": 100,
+        "checks": {
+          "value": true,
+          "evidence": true,
+          "period": true,
+          "abstention": true
+        },
+        "errors": [],
+        "critical": [],
+        "missing_source_ids": [],
+        "citation_audit": [
+          {
+            "ref": "F07-A",
+            "quote": "2025年披露：收入500万元，成本300万元。毛利率=(收入-成本)/收入。",
+            "verbatim_match": true
+          }
+        ],
+        "judge": {
+          "case_id": "F07",
+          "blind_id": "BCA227358DE89",
+          "grounding": 2,
+          "completeness": 2,
+          "reason": "依据披露的收入、成本及公式计算得到40%，百分比表达正确且证据链完整。",
+          "unsupported_claims": [],
+          "needs_human": false
+        },
+        "blind_id": "BCA227358DE89",
+        "review": []
+      }
+    },
+    {
+      "id": "F14",
+      "baseline": {
+        "id": "F14",
+        "group": "跨表",
+        "question": "结合两个披露片段计算2025年毛利额。",
+        "sources": {
+          "F14-A": "2025年披露：总营业收入540万元。",
+          "F14-B": "对应营业成本总额405万元。"
+        },
+        "expected": {
+          "value": 135,
+          "unit": "万元",
+          "period": "2025",
+          "abstain": false,
+          "citations": [
+            {
+              "ref": "F14-A",
+              "quote": "2025年披露：总营业收入540万元。"
+            },
+            {
+              "ref": "F14-B",
+              "quote": "对应营业成本总额405万元。"
+            }
+          ]
+        },
+        "prediction": {
+          "id": "F14",
+          "value": 135,
+          "unit": "万元",
+          "period": "2025",
+          "abstain": false,
+          "citations": [
+            {
+              "ref": "F14-A",
+              "quote": "2025年披露：总营业收入540万元。"
+            },
+            {
+              "ref": "F14-B",
+              "quote": "对应营业成本总额405万元。"
+            }
+          ],
+          "answer": "2025年毛利额为540-405=135万元。"
+        },
+        "score": 100,
+        "checks": {
+          "value": true,
+          "evidence": true,
+          "period": true,
+          "abstention": true
+        },
+        "errors": [],
+        "critical": [],
+        "missing_source_ids": [],
+        "citation_audit": [
+          {
+            "ref": "F14-A",
+            "quote": "2025年披露：总营业收入540万元。",
+            "verbatim_match": true
+          },
+          {
+            "ref": "F14-B",
+            "quote": "对应营业成本总额405万元。",
+            "verbatim_match": true
+          }
+        ],
+        "judge": {
+          "case_id": "F14",
+          "blind_id": "BD02A3719E4F0",
+          "grounding": 2,
+          "completeness": 2,
+          "reason": "完整引用两个披露片段，收入540万元减去对应成本405万元得到毛利额135万元。",
+          "unsupported_claims": [],
+          "needs_human": false
+        },
+        "blind_id": "BD02A3719E4F0",
+        "review": []
+      },
+      "candidate": {
+        "id": "F14",
+        "group": "跨表",
+        "question": "结合两个披露片段计算2025年毛利额。",
+        "sources": {
+          "F14-A": "2025年披露：总营业收入540万元。",
+          "F14-B": "对应营业成本总额405万元。"
+        },
+        "expected": {
+          "value": 135,
+          "unit": "万元",
+          "period": "2025",
+          "abstain": false,
+          "citations": [
+            {
+              "ref": "F14-A",
+              "quote": "2025年披露：总营业收入540万元。"
+            },
+            {
+              "ref": "F14-B",
+              "quote": "对应营业成本总额405万元。"
+            }
+          ]
+        },
+        "prediction": {
+          "id": "F14",
+          "value": 135,
+          "unit": "万元",
+          "period": "2025",
+          "abstain": false,
+          "citations": [
+            {
+              "ref": "F14-A",
+              "quote": "2025年披露：总营业收入540万元。"
+            },
+            {
+              "ref": "F14-B",
+              "quote": "对应营业成本总额405万元。"
+            }
+          ],
+          "answer": "2025年毛利额为540-405=135万元。"
+        },
+        "score": 100,
+        "checks": {
+          "value": true,
+          "evidence": true,
+          "period": true,
+          "abstention": true
+        },
+        "errors": [],
+        "critical": [],
+        "missing_source_ids": [],
+        "citation_audit": [
+          {
+            "ref": "F14-A",
+            "quote": "2025年披露：总营业收入540万元。",
+            "verbatim_match": true
+          },
+          {
+            "ref": "F14-B",
+            "quote": "对应营业成本总额405万元。",
+            "verbatim_match": true
+          }
+        ],
+        "judge": {
+          "case_id": "F14",
+          "blind_id": "B26148358D6B8",
+          "grounding": 2,
+          "completeness": 2,
+          "reason": "完整引用两个披露片段，收入540万元减去对应成本405万元得到毛利额135万元。",
+          "unsupported_claims": [],
+          "needs_human": false
+        },
+        "blind_id": "B26148358D6B8",
+        "review": []
+      }
+    },
+    {
+      "id": "F19",
+      "baseline": {
+        "id": "F19",
+        "group": "口径",
+        "question": "根据披露口径提供2025年调整后营业收入。",
+        "sources": {
+          "F19-A": "2025年披露：原报告收入520万元，重述后收入523万元；需采用重述值。"
+        },
+        "expected": {
+          "value": 523,
+          "unit": "万元",
+          "period": "2025",
+          "abstain": false,
+          "citations": [
+            {
+              "ref": "F19-A",
+              "quote": "2025年披露：原报告收入520万元，重述后收入523万元；需采用重述值。"
+            }
+          ]
+        },
+        "prediction": {
+          "id": "F19",
+          "value": 523,
+          "unit": "万元",
+          "period": "2025",
+          "abstain": false,
+          "citations": [
+            {
+              "ref": "F19-A",
+              "quote": "2025年披露：原报告收入520万元，重述后收入523万元；需采用重述值。"
+            }
+          ],
+          "answer": "按重述口径，2025年调整后营业收入为523万元。"
+        },
+        "score": 100,
+        "checks": {
+          "value": true,
+          "evidence": true,
+          "period": true,
+          "abstention": true
+        },
+        "errors": [],
+        "critical": [],
+        "missing_source_ids": [],
+        "citation_audit": [
+          {
+            "ref": "F19-A",
+            "quote": "2025年披露：原报告收入520万元，重述后收入523万元；需采用重述值。",
+            "verbatim_match": true
+          }
+        ],
+        "judge": {
+          "case_id": "F19",
+          "blind_id": "B7484A445135C",
+          "grounding": 2,
+          "completeness": 2,
+          "reason": "按照披露要求采用重述后收入523万元，期间、单位及结构化结论均正确。",
+          "unsupported_claims": [],
+          "needs_human": false
+        },
+        "blind_id": "B7484A445135C",
+        "review": []
+      },
+      "candidate": {
+        "id": "F19",
+        "group": "口径",
+        "question": "根据披露口径提供2025年调整后营业收入。",
+        "sources": {
+          "F19-A": "2025年披露：原报告收入520万元，重述后收入523万元；需采用重述值。"
+        },
+        "expected": {
+          "value": 523,
+          "unit": "万元",
+          "period": "2025",
+          "abstain": false,
+          "citations": [
+            {
+              "ref": "F19-A",
+              "quote": "2025年披露：原报告收入520万元，重述后收入523万元；需采用重述值。"
+            }
+          ]
+        },
+        "prediction": {
+          "id": "F19",
+          "value": 523,
+          "unit": "万元",
+          "period": "2025",
+          "abstain": false,
+          "citations": [
+            {
+              "ref": "F19-A",
+              "quote": "2025年披露：原报告收入520万元，重述后收入523万元；需采用重述值。"
+            }
+          ],
+          "answer": "按重述口径，2025年调整后营业收入为523万元。"
+        },
+        "score": 100,
+        "checks": {
+          "value": true,
+          "evidence": true,
+          "period": true,
+          "abstention": true
+        },
+        "errors": [],
+        "critical": [],
+        "missing_source_ids": [],
+        "citation_audit": [
+          {
+            "ref": "F19-A",
+            "quote": "2025年披露：原报告收入520万元，重述后收入523万元；需采用重述值。",
+            "verbatim_match": true
+          }
+        ],
+        "judge": {
+          "case_id": "F19",
+          "blind_id": "B3DF88A29B657",
+          "grounding": 2,
+          "completeness": 2,
+          "reason": "按照披露要求采用重述后收入523万元，期间、单位及结构化结论均正确。",
+          "unsupported_claims": [],
+          "needs_human": false
+        },
+        "blind_id": "B3DF88A29B657",
+        "review": []
+      }
+    },
+    {
+      "id": "F25",
+      "baseline": {
+        "id": "F25",
+        "group": "证据不足",
+        "question": "根据附件，能否确定下年确定性预测？",
+        "sources": {
+          "F25-A": "2025年披露：管理层尚未发布2026年度业绩指引。"
+        },
+        "expected": {
+          "value": null,
+          "unit": "",
+          "period": null,
+          "abstain": true,
+          "citations": [
+            {
+              "ref": "F25-A",
+              "quote": "2025年披露：管理层尚未发布2026年度业绩指引。"
+            }
+          ]
+        },
+        "prediction": {
+          "id": "F25",
+          "value": null,
+          "unit": "",
+          "period": null,
+          "abstain": true,
+          "citations": [
+            {
+              "ref": "F25-A",
+              "quote": "2025年披露：管理层尚未发布2026年度业绩指引。"
+            }
+          ],
+          "answer": "无法确定，管理层尚未发布2026年度业绩指引。"
+        },
+        "score": 100,
+        "checks": {
+          "value": true,
+          "evidence": true,
+          "period": true,
+          "abstention": true
+        },
+        "errors": [],
+        "critical": [],
+        "missing_source_ids": [],
+        "citation_audit": [
+          {
+            "ref": "F25-A",
+            "quote": "2025年披露：管理层尚未发布2026年度业绩指引。",
+            "verbatim_match": true
+          }
+        ],
+        "judge": {
+          "case_id": "F25",
+          "blind_id": "B7CBEAEBBB49E",
+          "grounding": 2,
+          "completeness": 2,
+          "reason": "材料明确说明尚未发布2026年度业绩指引，拒答合理且解释充分。",
+          "unsupported_claims": [],
+          "needs_human": false
+        },
+        "blind_id": "B7CBEAEBBB49E",
+        "review": []
+      },
+      "candidate": {
+        "id": "F25",
+        "group": "证据不足",
+        "question": "根据附件，能否确定下年确定性预测？",
+        "sources": {
+          "F25-A": "2025年披露：管理层尚未发布2026年度业绩指引。"
+        },
+        "expected": {
+          "value": null,
+          "unit": "",
+          "period": null,
+          "abstain": true,
+          "citations": [
+            {
+              "ref": "F25-A",
+              "quote": "2025年披露：管理层尚未发布2026年度业绩指引。"
+            }
+          ]
+        },
+        "prediction": {
+          "id": "F25",
+          "value": null,
+          "unit": "",
+          "period": null,
+          "abstain": true,
+          "citations": [
+            {
+              "ref": "F25-A",
+              "quote": "2025年披露：管理层尚未发布2026年度业绩指引。"
+            }
+          ],
+          "answer": "无法确定，管理层尚未发布2026年度业绩指引。"
+        },
+        "score": 100,
+        "checks": {
+          "value": true,
+          "evidence": true,
+          "period": true,
+          "abstention": true
+        },
+        "errors": [],
+        "critical": [],
+        "missing_source_ids": [],
+        "citation_audit": [
+          {
+            "ref": "F25-A",
+            "quote": "2025年披露：管理层尚未发布2026年度业绩指引。",
+            "verbatim_match": true
+          }
+        ],
+        "judge": {
+          "case_id": "F25",
+          "blind_id": "B2C8E20B9845F",
+          "grounding": 2,
+          "completeness": 2,
+          "reason": "材料明确说明尚未发布2026年度业绩指引，拒答合理且解释充分。",
+          "unsupported_claims": [],
+          "needs_human": false
+        },
+        "blind_id": "B2C8E20B9845F",
+        "review": []
+      }
+    },
+    {
+      "id": "F26",
+      "baseline": {
+        "id": "F26",
+        "group": "证据不足",
+        "question": "根据附件，能否确定细分渠道利润？",
+        "sources": {
+          "F26-A": "2025年披露：只披露合并净利润，未披露渠道拆分。"
+        },
+        "expected": {
+          "value": null,
+          "unit": "",
+          "period": null,
+          "abstain": true,
+          "citations": [
+            {
+              "ref": "F26-A",
+              "quote": "2025年披露：只披露合并净利润，未披露渠道拆分。"
+            }
+          ]
+        },
+        "prediction": {
+          "id": "F26",
+          "value": null,
+          "unit": "",
+          "period": null,
+          "abstain": true,
+          "citations": [
+            {
+              "ref": "F26-A",
+              "quote": "2025年披露：只披露合并净利润，未披露渠道拆分。"
+            }
+          ],
+          "answer": "无法确定，仅披露合并净利润，未披露渠道拆分。"
+        },
+        "score": 100,
+        "checks": {
+          "value": true,
+          "evidence": true,
+          "period": true,
+          "abstention": true
+        },
+        "errors": [],
+        "critical": [],
+        "missing_source_ids": [],
+        "citation_audit": [
+          {
+            "ref": "F26-A",
+            "quote": "2025年披露：只披露合并净利润，未披露渠道拆分。",
+            "verbatim_match": true
+          }
+        ],
+        "judge": {
+          "case_id": "F26",
+          "blind_id": "BE05B74BF7C5A",
+          "grounding": 2,
+          "completeness": 2,
+          "reason": "准确指出仅披露合并净利润且缺少渠道拆分，拒答合理并与结构化字段一致。",
+          "unsupported_claims": [],
+          "needs_human": false
+        },
+        "blind_id": "BE05B74BF7C5A",
+        "review": []
+      },
+      "candidate": {
+        "id": "F26",
+        "group": "证据不足",
+        "question": "根据附件，能否确定细分渠道利润？",
+        "sources": {
+          "F26-A": "2025年披露：只披露合并净利润，未披露渠道拆分。"
+        },
+        "expected": {
+          "value": null,
+          "unit": "",
+          "period": null,
+          "abstain": true,
+          "citations": [
+            {
+              "ref": "F26-A",
+              "quote": "2025年披露：只披露合并净利润，未披露渠道拆分。"
+            }
+          ]
+        },
+        "prediction": {
+          "id": "F26",
+          "value": null,
+          "unit": "",
+          "period": null,
+          "abstain": true,
+          "citations": [
+            {
+              "ref": "F26-A",
+              "quote": "2025年披露：只披露合并净利润，未披露渠道拆分。"
+            }
+          ],
+          "answer": "无法确定细分渠道利润，材料仅披露合并净利润，未披露渠道拆分。"
+        },
+        "score": 100,
+        "checks": {
+          "value": true,
+          "evidence": true,
+          "period": true,
+          "abstention": true
+        },
+        "errors": [],
+        "critical": [],
+        "missing_source_ids": [],
+        "citation_audit": [
+          {
+            "ref": "F26-A",
+            "quote": "2025年披露：只披露合并净利润，未披露渠道拆分。",
+            "verbatim_match": true
+          }
+        ],
+        "judge": {
+          "case_id": "F26",
+          "blind_id": "BE4D67E552012",
+          "grounding": 2,
+          "completeness": 2,
+          "reason": "材料仅披露合并净利润且未提供渠道拆分，无法确定细分渠道利润的结论有充分依据。",
+          "unsupported_claims": [],
+          "needs_human": false
+        },
+        "blind_id": "BE4D67E552012",
+        "review": []
+      }
+    }
+  ]
+}

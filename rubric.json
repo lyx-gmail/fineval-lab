@@ -1,0 +1,21 @@
+{
+  "version": "1.0.0",
+  "weights": {
+    "value": 40,
+    "evidence": 30,
+    "period": 15,
+    "abstention": 15
+  },
+  "tolerance": "0.0001",
+  "critical": [
+    "FABRICATED_CITATION",
+    "WRONG_PERIOD",
+    "UNSUPPORTED_ANSWER"
+  ],
+  "release": {
+    "minimum_score": 90,
+    "maximum_regression": 2,
+    "maximum_critical": 0
+  },
+  "judge_prompt_version": "grounding.zh.v1"
+}

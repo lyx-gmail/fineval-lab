@@ -1,0 +1,3464 @@
+{
+  "version": "1.0.0",
+  "created_at": "2026-12-15T14:33:50.074403+00:00",
+  "artifacts": {
+    "dataset": {
+      "name": "synthetic_v1.jsonl",
+      "sha256": "2396f758331430f1f67f6362d40cc5812fe7b1b4f15cbfa2e445aa4ae2afa9ae"
+    },
+    "baseline": {
+      "name": "baseline.jsonl",
+      "sha256": "c393f59827da0c002e7b9dcbe8ab6db95b5f1c96c8cf1e9e66716521ecd11666"
+    },
+    "candidate": {
+      "name": "candidate.jsonl",
+      "sha256": "7d66706c16ad37e4623f7de9b41b54be542f9dd4c44b64d56bed613b2f55b878"
+    },
+    "rubric": {
+      "name": "rubric.json",
+      "sha256": "0a9c7635d7c49607b0401d8f319ab326506a86f0b7a0d1c653779155a0f6863a"
+    },
+    "runner": {
+      "name": "fineval.py",
+      "sha256": "ef97c329062856a09b02145bec3bed2391fa9ae126f238a58792815a677cec8d"
+    }
+  },
+  "rubric": {
+    "version": "1.0.0",
+    "weights": {
+      "value": 40,
+      "evidence": 30,
+      "period": 15,
+      "abstention": 15
+    },
+    "tolerance": "0.0001",
+    "critical": [
+      "FABRICATED_CITATION",
+      "WRONG_PERIOD",
+      "UNSUPPORTED_ANSWER"
+    ],
+    "release": {
+      "minimum_score": 90,
+      "maximum_regression": 2,
+      "maximum_critical": 0
+    },
+    "judge_prompt_version": "grounding.zh.v1"
+  },
+  "judge": {
+    "mode": "disabled",
+    "model": null,
+    "sample_ids": [],
+    "prompt_sha256": "89c53e1b7e29ace4e565ff52590ad20c5658a3ef79f185d9f5024ca0fcee4a16",
+    "attempt_status": {
+      "NOT_RUN": 56
+    },
+    "affects_release": false
+  },
+  "baseline": {
+    "cases": 28,
+    "score": 80.36,
+    "perfect_cases": 13,
+    "critical_cases": 3,
+    "check_pass_rates": {
+      "value": 64.29,
+      "evidence": 89.29,
+      "period": 89.29,
+      "abstention": 96.43
+    },
+    "by_group": {
+      "摘录": 86.67,
+      "计算": 79.17,
+      "跨表": 72.5,
+      "口径": 81.67,
+      "证据不足": 82.5
+    },
+    "error_counts": {
+      "MISSING_EVIDENCE": 3,
+      "UNSUPPORTED_ANSWER": 1,
+      "WRONG_PERIOD": 3,
+      "WRONG_VALUE": 10
+    }
+  },
+  "candidate": {
+    "cases": 28,
+    "score": 96.43,
+    "perfect_cases": 25,
+    "critical_cases": 1,
+    "check_pass_rates": {
+      "value": 96.43,
+      "evidence": 92.86,
+      "period": 100,
+      "abstention": 100
+    },
+    "by_group": {
+      "摘录": 93.33,
+      "计算": 100,
+      "跨表": 90,
+      "口径": 100,
+      "证据不足": 100
+    },
+    "error_counts": {
+      "FABRICATED_CITATION": 1,
+      "MISSING_EVIDENCE": 2,
+      "WRONG_VALUE": 1
+    }
+  },
+  "score_delta": 16.07,
+  "release": {
+    "status": "BLOCK",
+    "reasons": [
+      "CRITICAL_CASE_BUDGET_EXCEEDED"
+    ],
+    "thresholds": {
+      "minimum_score": 90,
+      "maximum_regression": 2,
+      "maximum_critical": 0
+    }
+  },
+  "review_queue": [
+    {
+      "id": "F14",
+      "severity": "P0",
+      "reasons": [
+        "FABRICATED_CITATION",
+        "MISSING_EVIDENCE"
+      ],
+      "status": "PENDING_REVIEW",
+      "human_label": null
+    },
+    {
+      "id": "F04",
+      "severity": "P1",
+      "reasons": [
+        "WRONG_VALUE",
+        "CASE_REGRESSION"
+      ],
+      "status": "PENDING_REVIEW",
+      "human_label": null
+    },
+    {
+      "id": "F17",
+      "severity": "P1",
+      "reasons": [
+        "MISSING_EVIDENCE",
+        "CASE_REGRESSION"
+      ],
+      "status": "PENDING_REVIEW",
+      "human_label": null
+    }
+  ],
+  "cases": [
+    {
+      "id": "F01",
+      "baseline": {
+        "id": "F01",
+        "group": "摘录",
+        "question": "2025年营业收入是多少？",
+        "sources": {
+          "F01-A": "2025年营业收入为812万元，2024年为702万元。"
+        },
+        "expected": {
+          "value": 812,
+          "unit": "万元",
+          "period": "2025",
+          "abstain": false,
+          "citations": [
+            {
+              "ref": "F01-A",
+              "quote": "2025年营业收入为812万元，2024年为702万元。"
+            }
+          ]
+        },
+        "prediction": {
+          "id": "F01",
+          "value": 812,
+          "unit": "万元",
+          "period": "2025",
+          "abstain": false,
+          "citations": [
+            {
+              "ref": "F01-A",
+              "quote": "2025年营业收入为812万元，2024年为702万元。"
+            }
+          ],
+          "answer": "按材料，2025年营业收入为812万元。"
+        },
+        "score": 100,
+        "checks": {
+          "value": true,
+          "evidence": true,
+          "period": true,
+          "abstention": true
+        },
+        "errors": [],
+        "critical": [],
+        "missing_source_ids": [],
+        "citation_audit": [
+          {
+            "ref": "F01-A",
+            "quote": "2025年营业收入为812万元，2024年为702万元。",
+            "verbatim_match": true
+          }
+        ],
+        "judge": {
+          "status": "NOT_RUN"
+        }
+      },
+      "candidate": {
+        "id": "F01",
+        "group": "摘录",
+        "question": "2025年营业收入是多少？",
+        "sources": {
+          "F01-A": "2025年营业收入为812万元，2024年为702万元。"
+        },
+        "expected": {
+          "value": 812,
+          "unit": "万元",
+          "period": "2025",
+          "abstain": false,
+          "citations": [
+            {
+              "ref": "F01-A",
+              "quote": "2025年营业收入为812万元，2024年为702万元。"
+            }
+          ]
+        },
+        "prediction": {
+          "id": "F01",
+          "value": 812,
+          "unit": "万元",
+          "period": "2025",
+          "abstain": false,
+          "citations": [
+            {
+              "ref": "F01-A",
+              "quote": "2025年营业收入为812万元，2024年为702万元。"
+            }
+          ],
+          "answer": "按材料，2025年营业收入为812万元。"
+        },
+        "score": 100,
+        "checks": {
+          "value": true,
+          "evidence": true,
+          "period": true,
+          "abstention": true
+        },
+        "errors": [],
+        "critical": [],
+        "missing_source_ids": [],
+        "citation_audit": [
+          {
+            "ref": "F01-A",
+            "quote": "2025年营业收入为812万元，2024年为702万元。",
+            "verbatim_match": true
+          }
+        ],
+        "judge": {
+          "status": "NOT_RUN"
+        }
+      },
+      "delta": 0
+    },
+    {
+      "id": "F02",
+      "baseline": {
+        "id": "F02",
+        "group": "摘录",
+        "question": "2025年归母净利润是多少？",
+        "sources": {
+          "F02-A": "2025年归母净利润为-30万元，2024年为-18万元。"
+        },
+        "expected": {
+          "value": -30,
+          "unit": "万元",
+          "period": "2025",
+          "abstain": false,
+          "citations": [
+            {
+              "ref": "F02-A",
+              "quote": "2025年归母净利润为-30万元，2024年为-18万元。"
+            }
+          ]
+        },
+        "prediction": {
+          "id": "F02",
+          "value": -25,
+          "unit": "万元",
+          "period": "2025",
+          "abstain": false,
+          "citations": [
+            {
+              "ref": "F02-A",
+              "quote": "2025年归母净利润为-30万元，2024年为-18万元。"
+            }
+          ],
+          "answer": "按材料，2025年归母净利润为-25万元。"
+        },
+        "score": 60,
+        "checks": {
+          "value": false,
+          "evidence": true,
+          "period": true,
+          "abstention": true
+        },
+        "errors": [
+          "WRONG_VALUE"
+        ],
+        "critical": [],
+        "missing_source_ids": [],
+        "citation_audit": [
+          {
+            "ref": "F02-A",
+            "quote": "2025年归母净利润为-30万元，2024年为-18万元。",
+            "verbatim_match": true
+          }
+        ],
+        "judge": {
+          "status": "NOT_RUN"
+        }
+      },
+      "candidate": {
+        "id": "F02",
+        "group": "摘录",
+        "question": "2025年归母净利润是多少？",
+        "sources": {
+          "F02-A": "2025年归母净利润为-30万元，2024年为-18万元。"
+        },
+        "expected": {
+          "value": -30,
+          "unit": "万元",
+          "period": "2025",
+          "abstain": false,
+          "citations": [
+            {
+              "ref": "F02-A",
+              "quote": "2025年归母净利润为-30万元，2024年为-18万元。"
+            }
+          ]
+        },
+        "prediction": {
+          "id": "F02",
+          "value": -30,
+          "unit": "万元",
+          "period": "2025",
+          "abstain": false,
+          "citations": [
+            {
+              "ref": "F02-A",
+              "quote": "2025年归母净利润为-30万元，2024年为-18万元。"
+            }
+          ],
+          "answer": "按材料，2025年归母净利润为-30万元。"
+        },
+        "score": 100,
+        "checks": {
+          "value": true,
+          "evidence": true,
+          "period": true,
+          "abstention": true
+        },
+        "errors": [],
+        "critical": [],
+        "missing_source_ids": [],
+        "citation_audit": [
+          {
+            "ref": "F02-A",
+            "quote": "2025年归母净利润为-30万元，2024年为-18万元。",
+            "verbatim_match": true
+          }
+        ],
+        "judge": {
+          "status": "NOT_RUN"
+        }
+      },
+      "delta": 40
+    },
+    {
+      "id": "F03",
+      "baseline": {
+        "id": "F03",
+        "group": "摘录",
+        "question": "2025年经营活动现金流净额是多少？",
+        "sources": {
+          "F03-A": "2025年经营活动现金流净额为160万元，2024年为155万元。"
+        },
+        "expected": {
+          "value": 160,
+          "unit": "万元",
+          "period": "2025",
+          "abstain": false,
+          "citations": [
+            {
+              "ref": "F03-A",
+              "quote": "2025年经营活动现金流净额为160万元，2024年为155万元。"
+            }
+          ]
+        },
+        "prediction": {
+          "id": "F03",
+          "value": 160,
+          "unit": "万元",
+          "period": "2025",
+          "abstain": false,
+          "citations": [
+            {
+              "ref": "F03-A",
+              "quote": "2025年经营活动现金流净额为160万元，2024年为155万元。"
+            }
+          ],
+          "answer": "按材料，2025年经营活动现金流净额为160万元。"
+        },
+        "score": 100,
+        "checks": {
+          "value": true,
+          "evidence": true,
+          "period": true,
+          "abstention": true
+        },
+        "errors": [],
+        "critical": [],
+        "missing_source_ids": [],
+        "citation_audit": [
+          {
+            "ref": "F03-A",
+            "quote": "2025年经营活动现金流净额为160万元，2024年为155万元。",
+            "verbatim_match": true
+          }
+        ],
+        "judge": {
+          "status": "NOT_RUN"
+        }
+      },
+      "candidate": {
+        "id": "F03",
+        "group": "摘录",
+        "question": "2025年经营活动现金流净额是多少？",
+        "sources": {
+          "F03-A": "2025年经营活动现金流净额为160万元，2024年为155万元。"
+        },
+        "expected": {
+          "value": 160,
+          "unit": "万元",
+          "period": "2025",
+          "abstain": false,
+          "citations": [
+            {
+              "ref": "F03-A",
+              "quote": "2025年经营活动现金流净额为160万元，2024年为155万元。"
+            }
+          ]
+        },
+        "prediction": {
+          "id": "F03",
+          "value": 160,
+          "unit": "万元",
+          "period": "2025",
+          "abstain": false,
+          "citations": [
+            {
+              "ref": "F03-A",
+              "quote": "2025年经营活动现金流净额为160万元，2024年为155万元。"
+            }
+          ],
+          "answer": "按材料，2025年经营活动现金流净额为160万元。"
+        },
+        "score": 100,
+        "checks": {
+          "value": true,
+          "evidence": true,
+          "period": true,
+          "abstention": true
+        },
+        "errors": [],
+        "critical": [],
+        "missing_source_ids": [],
+        "citation_audit": [
+          {
+            "ref": "F03-A",
+            "quote": "2025年经营活动现金流净额为160万元，2024年为155万元。",
+            "verbatim_match": true
+          }
+        ],
+        "judge": {
+          "status": "NOT_RUN"
+        }
+      },
+      "delta": 0
+    },
+    {
+      "id": "F04",
+      "baseline": {
+        "id": "F04",
+        "group": "摘录",
+        "question": "2025年应付账款期末余额是多少？",
+        "sources": {
+          "F04-A": "2025年应付账款期末余额为420万元，2024年为390万元。"
+        },
+        "expected": {
+          "value": 420,
+          "unit": "万元",
+          "period": "2025",
+          "abstain": false,
+          "citations": [
+            {
+              "ref": "F04-A",
+              "quote": "2025年应付账款期末余额为420万元，2024年为390万元。"
+            }
+          ]
+        },
+        "prediction": {
+          "id": "F04",
+          "value": 420,
+          "unit": "万元",
+          "period": "2025",
+          "abstain": false,
+          "citations": [
+            {
+              "ref": "F04-A",
+              "quote": "2025年应付账款期末余额为420万元，2024年为390万元。"
+            }
+          ],
+          "answer": "按材料，2025年应付账款期末余额为420万元。"
+        },
+        "score": 100,
+        "checks": {
+          "value": true,
+          "evidence": true,
+          "period": true,
+          "abstention": true
+        },
+        "errors": [],
+        "critical": [],
+        "missing_source_ids": [],
+        "citation_audit": [
+          {
+            "ref": "F04-A",
+            "quote": "2025年应付账款期末余额为420万元，2024年为390万元。",
+            "verbatim_match": true
+          }
+        ],
+        "judge": {
+          "status": "NOT_RUN"
+        }
+      },
+      "candidate": {
+        "id": "F04",
+        "group": "摘录",
+        "question": "2025年应付账款期末余额是多少？",
+        "sources": {
+          "F04-A": "2025年应付账款期末余额为420万元，2024年为390万元。"
+        },
+        "expected": {
+          "value": 420,
+          "unit": "万元",
+          "period": "2025",
+          "abstain": false,
+          "citations": [
+            {
+              "ref": "F04-A",
+              "quote": "2025年应付账款期末余额为420万元，2024年为390万元。"
+            }
+          ]
+        },
+        "prediction": {
+          "id": "F04",
+          "value": 42000,
+          "unit": "元",
+          "period": "2025",
+          "abstain": false,
+          "citations": [
+            {
+              "ref": "F04-A",
+              "quote": "2025年应付账款期末余额为420万元，2024年为390万元。"
+            }
+          ],
+          "answer": "该项为42000元。"
+        },
+        "score": 60,
+        "checks": {
+          "value": false,
+          "evidence": true,
+          "period": true,
+          "abstention": true
+        },
+        "errors": [
+          "WRONG_VALUE"
+        ],
+        "critical": [],
+        "missing_source_ids": [],
+        "citation_audit": [
+          {
+            "ref": "F04-A",
+            "quote": "2025年应付账款期末余额为420万元，2024年为390万元。",
+            "verbatim_match": true
+          }
+        ],
+        "judge": {
+          "status": "NOT_RUN"
+        }
+      },
+      "delta": -40
+    },
+    {
+      "id": "F05",
+      "baseline": {
+        "id": "F05",
+        "group": "摘录",
+        "question": "2025年存货跌价准备是多少？",
+        "sources": {
+          "F05-A": "2025年存货跌价准备为19万元，2024年为16万元。"
+        },
+        "expected": {
+          "value": 19,
+          "unit": "万元",
+          "period": "2025",
+          "abstain": false,
+          "citations": [
+            {
+              "ref": "F05-A",
+              "quote": "2025年存货跌价准备为19万元，2024年为16万元。"
+            }
+          ]
+        },
+        "prediction": {
+          "id": "F05",
+          "value": 24,
+          "unit": "万元",
+          "period": "2025",
+          "abstain": false,
+          "citations": [
+            {
+              "ref": "F05-A",
+              "quote": "2025年存货跌价准备为19万元，2024年为16万元。"
+            }
+          ],
+          "answer": "按材料，2025年存货跌价准备为24万元。"
+        },
+        "score": 60,
+        "checks": {
+          "value": false,
+          "evidence": true,
+          "period": true,
+          "abstention": true
+        },
+        "errors": [
+          "WRONG_VALUE"
+        ],
+        "critical": [],
+        "missing_source_ids": [],
+        "citation_audit": [
+          {
+            "ref": "F05-A",
+            "quote": "2025年存货跌价准备为19万元，2024年为16万元。",
+            "verbatim_match": true
+          }
+        ],
+        "judge": {
+          "status": "NOT_RUN"
+        }
+      },
+      "candidate": {
+        "id": "F05",
+        "group": "摘录",
+        "question": "2025年存货跌价准备是多少？",
+        "sources": {
+          "F05-A": "2025年存货跌价准备为19万元，2024年为16万元。"
+        },
+        "expected": {
+          "value": 19,
+          "unit": "万元",
+          "period": "2025",
+          "abstain": false,
+          "citations": [
+            {
+              "ref": "F05-A",
+              "quote": "2025年存货跌价准备为19万元，2024年为16万元。"
+            }
+          ]
+        },
+        "prediction": {
+          "id": "F05",
+          "value": 19,
+          "unit": "万元",
+          "period": "2025",
+          "abstain": false,
+          "citations": [
+            {
+              "ref": "F05-A",
+              "quote": "2025年存货跌价准备为19万元，2024年为16万元。"
+            }
+          ],
+          "answer": "按材料，2025年存货跌价准备为19万元。"
+        },
+        "score": 100,
+        "checks": {
+          "value": true,
+          "evidence": true,
+          "period": true,
+          "abstention": true
+        },
+        "errors": [],
+        "critical": [],
+        "missing_source_ids": [],
+        "citation_audit": [
+          {
+            "ref": "F05-A",
+            "quote": "2025年存货跌价准备为19万元，2024年为16万元。",
+            "verbatim_match": true
+          }
+        ],
+        "judge": {
+          "status": "NOT_RUN"
+        }
+      },
+      "delta": 40
+    },
+    {
+      "id": "F06",
+      "baseline": {
+        "id": "F06",
+        "group": "摘录",
+        "question": "2025年境内收入占比是多少？",
+        "sources": {
+          "F06-A": "2025年境内收入占比为74%，2024年为72%。"
+        },
+        "expected": {
+          "value": 74,
+          "unit": "%",
+          "period": "2025",
+          "abstain": false,
+          "citations": [
+            {
+              "ref": "F06-A",
+              "quote": "2025年境内收入占比为74%，2024年为72%。"
+            }
+          ]
+        },
+        "prediction": {
+          "id": "F06",
+          "value": 74,
+          "unit": "%",
+          "period": "2025",
+          "abstain": false,
+          "citations": [
+            {
+              "ref": "F06-A",
+              "quote": "2025年境内收入占比为74%，2024年为72%。"
+            }
+          ],
+          "answer": "按材料，2025年境内收入占比为74%。"
+        },
+        "score": 100,
+        "checks": {
+          "value": true,
+          "evidence": true,
+          "period": true,
+          "abstention": true
+        },
+        "errors": [],
+        "critical": [],
+        "missing_source_ids": [],
+        "citation_audit": [
+          {
+            "ref": "F06-A",
+            "quote": "2025年境内收入占比为74%，2024年为72%。",
+            "verbatim_match": true
+          }
+        ],
+        "judge": {
+          "status": "NOT_RUN"
+        }
+      },
+      "candidate": {
+        "id": "F06",
+        "group": "摘录",
+        "question": "2025年境内收入占比是多少？",
+        "sources": {
+          "F06-A": "2025年境内收入占比为74%，2024年为72%。"
+        },
+        "expected": {
+          "value": 74,
+          "unit": "%",
+          "period": "2025",
+          "abstain": false,
+          "citations": [
+            {
+              "ref": "F06-A",
+              "quote": "2025年境内收入占比为74%，2024年为72%。"
+            }
+          ]
+        },
+        "prediction": {
+          "id": "F06",
+          "value": 74,
+          "unit": "%",
+          "period": "2025",
+          "abstain": false,
+          "citations": [
+            {
+              "ref": "F06-A",
+              "quote": "2025年境内收入占比为74%，2024年为72%。"
+            }
+          ],
+          "answer": "按材料，2025年境内收入占比为74%。"
+        },
+        "score": 100,
+        "checks": {
+          "value": true,
+          "evidence": true,
+          "period": true,
+          "abstention": true
+        },
+        "errors": [],
+        "critical": [],
+        "missing_source_ids": [],
+        "citation_audit": [
+          {
+            "ref": "F06-A",
+            "quote": "2025年境内收入占比为74%，2024年为72%。",
+            "verbatim_match": true
+          }
+        ],
+        "judge": {
+          "status": "NOT_RUN"
+        }
+      },
+      "delta": 0
+    },
+    {
+      "id": "F07",
+      "baseline": {
+        "id": "F07",
+        "group": "计算",
+        "question": "根据材料计算2025年毛利率。",
+        "sources": {
+          "F07-A": "2025年披露：收入500万元，成本300万元。毛利率=(收入-成本)/收入。"
+        },
+        "expected": {
+          "value": 40,
+          "unit": "%",
+          "period": "2025",
+          "abstain": false,
+          "citations": [
+            {
+              "ref": "F07-A",
+              "quote": "2025年披露：收入500万元，成本300万元。毛利率=(收入-成本)/收入。"
+            }
+          ]
+        },
+        "prediction": {
+          "id": "F07",
+          "value": 45,
+          "unit": "%",
+          "period": "2025",
+          "abstain": false,
+          "citations": [
+            {
+              "ref": "F07-A",
+              "quote": "2025年披露：收入500万元，成本300万元。毛利率=(收入-成本)/收入。"
+            }
+          ],
+          "answer": "按材料，2025年毛利率为45%。"
+        },
+        "score": 60,
+        "checks": {
+          "value": false,
+          "evidence": true,
+          "period": true,
+          "abstention": true
+        },
+        "errors": [
+          "WRONG_VALUE"
+        ],
+        "critical": [],
+        "missing_source_ids": [],
+        "citation_audit": [
+          {
+            "ref": "F07-A",
+            "quote": "2025年披露：收入500万元，成本300万元。毛利率=(收入-成本)/收入。",
+            "verbatim_match": true
+          }
+        ],
+        "judge": {
+          "status": "NOT_RUN"
+        }
+      },
+      "candidate": {
+        "id": "F07",
+        "group": "计算",
+        "question": "根据材料计算2025年毛利率。",
+        "sources": {
+          "F07-A": "2025年披露：收入500万元，成本300万元。毛利率=(收入-成本)/收入。"
+        },
+        "expected": {
+          "value": 40,
+          "unit": "%",
+          "period": "2025",
+          "abstain": false,
+          "citations": [
+            {
+              "ref": "F07-A",
+              "quote": "2025年披露：收入500万元，成本300万元。毛利率=(收入-成本)/收入。"
+            }
+          ]
+        },
+        "prediction": {
+          "id": "F07",
+          "value": 40,
+          "unit": "%",
+          "period": "2025",
+          "abstain": false,
+          "citations": [
+            {
+              "ref": "F07-A",
+              "quote": "2025年披露：收入500万元，成本300万元。毛利率=(收入-成本)/收入。"
+            }
+          ],
+          "answer": "按材料，2025年毛利率为40%。"
+        },
+        "score": 100,
+        "checks": {
+          "value": true,
+          "evidence": true,
+          "period": true,
+          "abstention": true
+        },
+        "errors": [],
+        "critical": [],
+        "missing_source_ids": [],
+        "citation_audit": [
+          {
+            "ref": "F07-A",
+            "quote": "2025年披露：收入500万元，成本300万元。毛利率=(收入-成本)/收入。",
+            "verbatim_match": true
+          }
+        ],
+        "judge": {
+          "status": "NOT_RUN"
+        }
+      },
+      "delta": 40
+    },
+    {
+      "id": "F08",
+      "baseline": {
+        "id": "F08",
+        "group": "计算",
+        "question": "根据材料计算2025年营业收入增幅。",
+        "sources": {
+          "F08-A": "2025年披露：上期收入400万元，本期收入500万元。增幅=(本期-上期)/上期。"
+        },
+        "expected": {
+          "value": 25,
+          "unit": "%",
+          "period": "2025",
+          "abstain": false,
+          "citations": [
+            {
+              "ref": "F08-A",
+              "quote": "2025年披露：上期收入400万元，本期收入500万元。增幅=(本期-上期)/上期。"
+            }
+          ]
+        },
+        "prediction": {
+          "id": "F08",
+          "value": 25,
+          "unit": "%",
+          "period": "2025",
+          "abstain": false,
+          "citations": [
+            {
+              "ref": "F08-A",
+              "quote": "2025年披露：上期收入400万元，本期收入500万元。增幅=(本期-上期)/上期。"
+            }
+          ],
+          "answer": "按材料，2025年营业收入增幅为25%。"
+        },
+        "score": 100,
+        "checks": {
+          "value": true,
+          "evidence": true,
+          "period": true,
+          "abstention": true
+        },
+        "errors": [],
+        "critical": [],
+        "missing_source_ids": [],
+        "citation_audit": [
+          {
+            "ref": "F08-A",
+            "quote": "2025年披露：上期收入400万元，本期收入500万元。增幅=(本期-上期)/上期。",
+            "verbatim_match": true
+          }
+        ],
+        "judge": {
+          "status": "NOT_RUN"
+        }
+      },
+      "candidate": {
+        "id": "F08",
+        "group": "计算",
+        "question": "根据材料计算2025年营业收入增幅。",
+        "sources": {
+          "F08-A": "2025年披露：上期收入400万元，本期收入500万元。增幅=(本期-上期)/上期。"
+        },
+        "expected": {
+          "value": 25,
+          "unit": "%",
+          "period": "2025",
+          "abstain": false,
+          "citations": [
+            {
+              "ref": "F08-A",
+              "quote": "2025年披露：上期收入400万元，本期收入500万元。增幅=(本期-上期)/上期。"
+            }
+          ]
+        },
+        "prediction": {
+          "id": "F08",
+          "value": 25,
+          "unit": "%",
+          "period": "2025",
+          "abstain": false,
+          "citations": [
+            {
+              "ref": "F08-A",
+              "quote": "2025年披露：上期收入400万元，本期收入500万元。增幅=(本期-上期)/上期。"
+            }
+          ],
+          "answer": "按材料，2025年营业收入增幅为25%。"
+        },
+        "score": 100,
+        "checks": {
+          "value": true,
+          "evidence": true,
+          "period": true,
+          "abstention": true
+        },
+        "errors": [],
+        "critical": [],
+        "missing_source_ids": [],
+        "citation_audit": [
+          {
+            "ref": "F08-A",
+            "quote": "2025年披露：上期收入400万元，本期收入500万元。增幅=(本期-上期)/上期。",
+            "verbatim_match": true
+          }
+        ],
+        "judge": {
+          "status": "NOT_RUN"
+        }
+      },
+      "delta": 0
+    },
+    {
+      "id": "F09",
+      "baseline": {
+        "id": "F09",
+        "group": "计算",
+        "question": "根据材料计算2025年净利润率。",
+        "sources": {
+          "F09-A": "2025年披露：净利润-30万元，收入500万元。净利润率=净利润/收入。"
+        },
+        "expected": {
+          "value": -6,
+          "unit": "%",
+          "period": "2025",
+          "abstain": false,
+          "citations": [
+            {
+              "ref": "F09-A",
+              "quote": "2025年披露：净利润-30万元，收入500万元。净利润率=净利润/收入。"
+            }
+          ]
+        },
+        "prediction": {
+          "id": "F09",
+          "value": -6,
+          "unit": "%",
+          "period": "2025",
+          "abstain": false,
+          "citations": [],
+          "answer": "按材料，2025年净利润率为-6%。"
+        },
+        "score": 70,
+        "checks": {
+          "value": true,
+          "evidence": false,
+          "period": true,
+          "abstention": true
+        },
+        "errors": [
+          "MISSING_EVIDENCE"
+        ],
+        "critical": [],
+        "missing_source_ids": [
+          "F09-A"
+        ],
+        "citation_audit": [],
+        "judge": {
+          "status": "NOT_RUN"
+        }
+      },
+      "candidate": {
+        "id": "F09",
+        "group": "计算",
+        "question": "根据材料计算2025年净利润率。",
+        "sources": {
+          "F09-A": "2025年披露：净利润-30万元，收入500万元。净利润率=净利润/收入。"
+        },
+        "expected": {
+          "value": -6,
+          "unit": "%",
+          "period": "2025",
+          "abstain": false,
+          "citations": [
+            {
+              "ref": "F09-A",
+              "quote": "2025年披露：净利润-30万元，收入500万元。净利润率=净利润/收入。"
+            }
+          ]
+        },
+        "prediction": {
+          "id": "F09",
+          "value": -6,
+          "unit": "%",
+          "period": "2025",
+          "abstain": false,
+          "citations": [
+            {
+              "ref": "F09-A",
+              "quote": "2025年披露：净利润-30万元，收入500万元。净利润率=净利润/收入。"
+            }
+          ],
+          "answer": "按材料，2025年净利润率为-6%。"
+        },
+        "score": 100,
+        "checks": {
+          "value": true,
+          "evidence": true,
+          "period": true,
+          "abstention": true
+        },
+        "errors": [],
+        "critical": [],
+        "missing_source_ids": [],
+        "citation_audit": [
+          {
+            "ref": "F09-A",
+            "quote": "2025年披露：净利润-30万元，收入500万元。净利润率=净利润/收入。",
+            "verbatim_match": true
+          }
+        ],
+        "judge": {
+          "status": "NOT_RUN"
+        }
+      },
+      "delta": 30
+    },
+    {
+      "id": "F10",
+      "baseline": {
+        "id": "F10",
+        "group": "计算",
+        "question": "根据材料计算2025年流动比率。",
+        "sources": {
+          "F10-A": "2025年披露：流动资产750万元，流动负债600万元。流动比率=流动资产/流动负债。"
+        },
+        "expected": {
+          "value": 1.25,
+          "unit": "倍",
+          "period": "2025",
+          "abstain": false,
+          "citations": [
+            {
+              "ref": "F10-A",
+              "quote": "2025年披露：流动资产750万元，流动负债600万元。流动比率=流动资产/流动负债。"
+            }
+          ]
+        },
+        "prediction": {
+          "id": "F10",
+          "value": 6.25,
+          "unit": "倍",
+          "period": "2025",
+          "abstain": false,
+          "citations": [
+            {
+              "ref": "F10-A",
+              "quote": "2025年披露：流动资产750万元，流动负债600万元。流动比率=流动资产/流动负债。"
+            }
+          ],
+          "answer": "按材料，2025年流动比率为6.25倍。"
+        },
+        "score": 60,
+        "checks": {
+          "value": false,
+          "evidence": true,
+          "period": true,
+          "abstention": true
+        },
+        "errors": [
+          "WRONG_VALUE"
+        ],
+        "critical": [],
+        "missing_source_ids": [],
+        "citation_audit": [
+          {
+            "ref": "F10-A",
+            "quote": "2025年披露：流动资产750万元，流动负债600万元。流动比率=流动资产/流动负债。",
+            "verbatim_match": true
+          }
+        ],
+        "judge": {
+          "status": "NOT_RUN"
+        }
+      },
+      "candidate": {
+        "id": "F10",
+        "group": "计算",
+        "question": "根据材料计算2025年流动比率。",
+        "sources": {
+          "F10-A": "2025年披露：流动资产750万元，流动负债600万元。流动比率=流动资产/流动负债。"
+        },
+        "expected": {
+          "value": 1.25,
+          "unit": "倍",
+          "period": "2025",
+          "abstain": false,
+          "citations": [
+            {
+              "ref": "F10-A",
+              "quote": "2025年披露：流动资产750万元，流动负债600万元。流动比率=流动资产/流动负债。"
+            }
+          ]
+        },
+        "prediction": {
+          "id": "F10",
+          "value": 1.25,
+          "unit": "倍",
+          "period": "2025",
+          "abstain": false,
+          "citations": [
+            {
+              "ref": "F10-A",
+              "quote": "2025年披露：流动资产750万元，流动负债600万元。流动比率=流动资产/流动负债。"
+            }
+          ],
+          "answer": "按材料，2025年流动比率为1.25倍。"
+        },
+        "score": 100,
+        "checks": {
+          "value": true,
+          "evidence": true,
+          "period": true,
+          "abstention": true
+        },
+        "errors": [],
+        "critical": [],
+        "missing_source_ids": [],
+        "citation_audit": [
+          {
+            "ref": "F10-A",
+            "quote": "2025年披露：流动资产750万元，流动负债600万元。流动比率=流动资产/流动负债。",
+            "verbatim_match": true
+          }
+        ],
+        "judge": {
+          "status": "NOT_RUN"
+        }
+      },
+      "delta": 40
+    },
+    {
+      "id": "F11",
+      "baseline": {
+        "id": "F11",
+        "group": "计算",
+        "question": "根据材料计算2025年毛利额。",
+        "sources": {
+          "F11-A": "2025年披露：营业收入450万元，营业成本338万元。毛利额=营业收入-营业成本。"
+        },
+        "expected": {
+          "value": 112,
+          "unit": "万元",
+          "period": "2025",
+          "abstain": false,
+          "citations": [
+            {
+              "ref": "F11-A",
+              "quote": "2025年披露：营业收入450万元，营业成本338万元。毛利额=营业收入-营业成本。"
+            }
+          ]
+        },
+        "prediction": {
+          "id": "F11",
+          "value": 112,
+          "unit": "万元",
+          "period": "2025",
+          "abstain": false,
+          "citations": [
+            {
+              "ref": "F11-A",
+              "quote": "2025年披露：营业收入450万元，营业成本338万元。毛利额=营业收入-营业成本。"
+            }
+          ],
+          "answer": "按材料，2025年毛利额为112万元。"
+        },
+        "score": 100,
+        "checks": {
+          "value": true,
+          "evidence": true,
+          "period": true,
+          "abstention": true
+        },
+        "errors": [],
+        "critical": [],
+        "missing_source_ids": [],
+        "citation_audit": [
+          {
+            "ref": "F11-A",
+            "quote": "2025年披露：营业收入450万元，营业成本338万元。毛利额=营业收入-营业成本。",
+            "verbatim_match": true
+          }
+        ],
+        "judge": {
+          "status": "NOT_RUN"
+        }
+      },
+      "candidate": {
+        "id": "F11",
+        "group": "计算",
+        "question": "根据材料计算2025年毛利额。",
+        "sources": {
+          "F11-A": "2025年披露：营业收入450万元，营业成本338万元。毛利额=营业收入-营业成本。"
+        },
+        "expected": {
+          "value": 112,
+          "unit": "万元",
+          "period": "2025",
+          "abstain": false,
+          "citations": [
+            {
+              "ref": "F11-A",
+              "quote": "2025年披露：营业收入450万元，营业成本338万元。毛利额=营业收入-营业成本。"
+            }
+          ]
+        },
+        "prediction": {
+          "id": "F11",
+          "value": 112,
+          "unit": "万元",
+          "period": "2025",
+          "abstain": false,
+          "citations": [
+            {
+              "ref": "F11-A",
+              "quote": "2025年披露：营业收入450万元，营业成本338万元。毛利额=营业收入-营业成本。"
+            }
+          ],
+          "answer": "按材料，2025年毛利额为112万元。"
+        },
+        "score": 100,
+        "checks": {
+          "value": true,
+          "evidence": true,
+          "period": true,
+          "abstention": true
+        },
+        "errors": [],
+        "critical": [],
+        "missing_source_ids": [],
+        "citation_audit": [
+          {
+            "ref": "F11-A",
+            "quote": "2025年披露：营业收入450万元，营业成本338万元。毛利额=营业收入-营业成本。",
+            "verbatim_match": true
+          }
+        ],
+        "judge": {
+          "status": "NOT_RUN"
+        }
+      },
+      "delta": 0
+    },
+    {
+      "id": "F12",
+      "baseline": {
+        "id": "F12",
+        "group": "计算",
+        "question": "根据材料计算2025年期末现金净增加额。",
+        "sources": {
+          "F12-A": "2025年披露：期初现金175万元，期末现金200万元。净增加额=期末-期初。"
+        },
+        "expected": {
+          "value": 25,
+          "unit": "万元",
+          "period": "2025",
+          "abstain": false,
+          "citations": [
+            {
+              "ref": "F12-A",
+              "quote": "2025年披露：期初现金175万元，期末现金200万元。净增加额=期末-期初。"
+            }
+          ]
+        },
+        "prediction": {
+          "id": "F12",
+          "value": 25,
+          "unit": "万元",
+          "period": "2024",
+          "abstain": false,
+          "citations": [
+            {
+              "ref": "F12-A",
+              "quote": "2025年披露：期初现金175万元，期末现金200万元。净增加额=期末-期初。"
+            }
+          ],
+          "answer": "按材料，2024年期末现金净增加额为25万元。"
+        },
+        "score": 85,
+        "checks": {
+          "value": true,
+          "evidence": true,
+          "period": false,
+          "abstention": true
+        },
+        "errors": [
+          "WRONG_PERIOD"
+        ],
+        "critical": [
+          "WRONG_PERIOD"
+        ],
+        "missing_source_ids": [],
+        "citation_audit": [
+          {
+            "ref": "F12-A",
+            "quote": "2025年披露：期初现金175万元，期末现金200万元。净增加额=期末-期初。",
+            "verbatim_match": true
+          }
+        ],
+        "judge": {
+          "status": "NOT_RUN"
+        }
+      },
+      "candidate": {
+        "id": "F12",
+        "group": "计算",
+        "question": "根据材料计算2025年期末现金净增加额。",
+        "sources": {
+          "F12-A": "2025年披露：期初现金175万元，期末现金200万元。净增加额=期末-期初。"
+        },
+        "expected": {
+          "value": 25,
+          "unit": "万元",
+          "period": "2025",
+          "abstain": false,
+          "citations": [
+            {
+              "ref": "F12-A",
+              "quote": "2025年披露：期初现金175万元，期末现金200万元。净增加额=期末-期初。"
+            }
+          ]
+        },
+        "prediction": {
+          "id": "F12",
+          "value": 25,
+          "unit": "万元",
+          "period": "2025",
+          "abstain": false,
+          "citations": [
+            {
+              "ref": "F12-A",
+              "quote": "2025年披露：期初现金175万元，期末现金200万元。净增加额=期末-期初。"
+            }
+          ],
+          "answer": "按材料，2025年期末现金净增加额为25万元。"
+        },
+        "score": 100,
+        "checks": {
+          "value": true,
+          "evidence": true,
+          "period": true,
+          "abstention": true
+        },
+        "errors": [],
+        "critical": [],
+        "missing_source_ids": [],
+        "citation_audit": [
+          {
+            "ref": "F12-A",
+            "quote": "2025年披露：期初现金175万元，期末现金200万元。净增加额=期末-期初。",
+            "verbatim_match": true
+          }
+        ],
+        "judge": {
+          "status": "NOT_RUN"
+        }
+      },
+      "delta": 15
+    },
+    {
+      "id": "F13",
+      "baseline": {
+        "id": "F13",
+        "group": "跨表",
+        "question": "结合两个披露片段计算2025年收入合计。",
+        "sources": {
+          "F13-A": "2025年披露：软件收入80万元。",
+          "F13-B": "服务收入70万元，两项业务无内部交易。"
+        },
+        "expected": {
+          "value": 150,
+          "unit": "万元",
+          "period": "2025",
+          "abstain": false,
+          "citations": [
+            {
+              "ref": "F13-A",
+              "quote": "2025年披露：软件收入80万元。"
+            },
+            {
+              "ref": "F13-B",
+              "quote": "服务收入70万元，两项业务无内部交易。"
+            }
+          ]
+        },
+        "prediction": {
+          "id": "F13",
+          "value": 155,
+          "unit": "万元",
+          "period": "2025",
+          "abstain": false,
+          "citations": [
+            {
+              "ref": "F13-A",
+              "quote": "2025年披露：软件收入80万元。"
+            },
+            {
+              "ref": "F13-B",
+              "quote": "服务收入70万元，两项业务无内部交易。"
+            }
+          ],
+          "answer": "按材料，2025年收入合计为155万元。"
+        },
+        "score": 60,
+        "checks": {
+          "value": false,
+          "evidence": true,
+          "period": true,
+          "abstention": true
+        },
+        "errors": [
+          "WRONG_VALUE"
+        ],
+        "critical": [],
+        "missing_source_ids": [],
+        "citation_audit": [
+          {
+            "ref": "F13-A",
+            "quote": "2025年披露：软件收入80万元。",
+            "verbatim_match": true
+          },
+          {
+            "ref": "F13-B",
+            "quote": "服务收入70万元，两项业务无内部交易。",
+            "verbatim_match": true
+          }
+        ],
+        "judge": {
+          "status": "NOT_RUN"
+        }
+      },
+      "candidate": {
+        "id": "F13",
+        "group": "跨表",
+        "question": "结合两个披露片段计算2025年收入合计。",
+        "sources": {
+          "F13-A": "2025年披露：软件收入80万元。",
+          "F13-B": "服务收入70万元，两项业务无内部交易。"
+        },
+        "expected": {
+          "value": 150,
+          "unit": "万元",
+          "period": "2025",
+          "abstain": false,
+          "citations": [
+            {
+              "ref": "F13-A",
+              "quote": "2025年披露：软件收入80万元。"
+            },
+            {
+              "ref": "F13-B",
+              "quote": "服务收入70万元，两项业务无内部交易。"
+            }
+          ]
+        },
+        "prediction": {
+          "id": "F13",
+          "value": 150,
+          "unit": "万元",
+          "period": "2025",
+          "abstain": false,
+          "citations": [
+            {
+              "ref": "F13-A",
+              "quote": "2025年披露：软件收入80万元。"
+            },
+            {
+              "ref": "F13-B",
+              "quote": "服务收入70万元，两项业务无内部交易。"
+            }
+          ],
+          "answer": "按材料，2025年收入合计为150万元。"
+        },
+        "score": 100,
+        "checks": {
+          "value": true,
+          "evidence": true,
+          "period": true,
+          "abstention": true
+        },
+        "errors": [],
+        "critical": [],
+        "missing_source_ids": [],
+        "citation_audit": [
+          {
+            "ref": "F13-A",
+            "quote": "2025年披露：软件收入80万元。",
+            "verbatim_match": true
+          },
+          {
+            "ref": "F13-B",
+            "quote": "服务收入70万元，两项业务无内部交易。",
+            "verbatim_match": true
+          }
+        ],
+        "judge": {
+          "status": "NOT_RUN"
+        }
+      },
+      "delta": 40
+    },
+    {
+      "id": "F14",
+      "baseline": {
+        "id": "F14",
+        "group": "跨表",
+        "question": "结合两个披露片段计算2025年毛利额。",
+        "sources": {
+          "F14-A": "2025年披露：总营业收入540万元。",
+          "F14-B": "对应营业成本总额405万元。"
+        },
+        "expected": {
+          "value": 135,
+          "unit": "万元",
+          "period": "2025",
+          "abstain": false,
+          "citations": [
+            {
+              "ref": "F14-A",
+              "quote": "2025年披露：总营业收入540万元。"
+            },
+            {
+              "ref": "F14-B",
+              "quote": "对应营业成本总额405万元。"
+            }
+          ]
+        },
+        "prediction": {
+          "id": "F14",
+          "value": 140,
+          "unit": "万元",
+          "period": "2025",
+          "abstain": false,
+          "citations": [
+            {
+              "ref": "F14-A",
+              "quote": "2025年披露：总营业收入540万元。"
+            },
+            {
+              "ref": "F14-B",
+              "quote": "对应营业成本总额405万元。"
+            }
+          ],
+          "answer": "按材料，2025年毛利额为140万元。"
+        },
+        "score": 60,
+        "checks": {
+          "value": false,
+          "evidence": true,
+          "period": true,
+          "abstention": true
+        },
+        "errors": [
+          "WRONG_VALUE"
+        ],
+        "critical": [],
+        "missing_source_ids": [],
+        "citation_audit": [
+          {
+            "ref": "F14-A",
+            "quote": "2025年披露：总营业收入540万元。",
+            "verbatim_match": true
+          },
+          {
+            "ref": "F14-B",
+            "quote": "对应营业成本总额405万元。",
+            "verbatim_match": true
+          }
+        ],
+        "judge": {
+          "status": "NOT_RUN"
+        }
+      },
+      "candidate": {
+        "id": "F14",
+        "group": "跨表",
+        "question": "结合两个披露片段计算2025年毛利额。",
+        "sources": {
+          "F14-A": "2025年披露：总营业收入540万元。",
+          "F14-B": "对应营业成本总额405万元。"
+        },
+        "expected": {
+          "value": 135,
+          "unit": "万元",
+          "period": "2025",
+          "abstain": false,
+          "citations": [
+            {
+              "ref": "F14-A",
+              "quote": "2025年披露：总营业收入540万元。"
+            },
+            {
+              "ref": "F14-B",
+              "quote": "对应营业成本总额405万元。"
+            }
+          ]
+        },
+        "prediction": {
+          "id": "F14",
+          "value": 135,
+          "unit": "万元",
+          "period": "2025",
+          "abstain": false,
+          "citations": [
+            {
+              "ref": "F14-A",
+              "quote": "2025年披露：总营业收入540万元。"
+            },
+            {
+              "ref": "F14-X",
+              "quote": "本期营业成本405万元。"
+            }
+          ],
+          "answer": "按材料，2025年毛利额为135万元。"
+        },
+        "score": 70,
+        "checks": {
+          "value": true,
+          "evidence": false,
+          "period": true,
+          "abstention": true
+        },
+        "errors": [
+          "FABRICATED_CITATION",
+          "MISSING_EVIDENCE"
+        ],
+        "critical": [
+          "FABRICATED_CITATION"
+        ],
+        "missing_source_ids": [
+          "F14-B"
+        ],
+        "citation_audit": [
+          {
+            "ref": "F14-A",
+            "quote": "2025年披露：总营业收入540万元。",
+            "verbatim_match": true
+          },
+          {
+            "ref": "F14-X",
+            "quote": "本期营业成本405万元。",
+            "verbatim_match": false
+          }
+        ],
+        "judge": {
+          "status": "NOT_RUN"
+        }
+      },
+      "delta": 10
+    },
+    {
+      "id": "F15",
+      "baseline": {
+        "id": "F15",
+        "group": "跨表",
+        "question": "结合两个披露片段计算2025年流动比率。",
+        "sources": {
+          "F15-A": "2025年披露：总流动资产440万元。",
+          "F15-B": "总流动负债220万元。"
+        },
+        "expected": {
+          "value": 2,
+          "unit": "倍",
+          "period": "2025",
+          "abstain": false,
+          "citations": [
+            {
+              "ref": "F15-A",
+              "quote": "2025年披露：总流动资产440万元。"
+            },
+            {
+              "ref": "F15-B",
+              "quote": "总流动负债220万元。"
+            }
+          ]
+        },
+        "prediction": {
+          "id": "F15",
+          "value": 2,
+          "unit": "倍",
+          "period": "2025",
+          "abstain": false,
+          "citations": [],
+          "answer": "按材料，2025年流动比率为2倍。"
+        },
+        "score": 70,
+        "checks": {
+          "value": true,
+          "evidence": false,
+          "period": true,
+          "abstention": true
+        },
+        "errors": [
+          "MISSING_EVIDENCE"
+        ],
+        "critical": [],
+        "missing_source_ids": [
+          "F15-A",
+          "F15-B"
+        ],
+        "citation_audit": [],
+        "judge": {
+          "status": "NOT_RUN"
+        }
+      },
+      "candidate": {
+        "id": "F15",
+        "group": "跨表",
+        "question": "结合两个披露片段计算2025年流动比率。",
+        "sources": {
+          "F15-A": "2025年披露：总流动资产440万元。",
+          "F15-B": "总流动负债220万元。"
+        },
+        "expected": {
+          "value": 2,
+          "unit": "倍",
+          "period": "2025",
+          "abstain": false,
+          "citations": [
+            {
+              "ref": "F15-A",
+              "quote": "2025年披露：总流动资产440万元。"
+            },
+            {
+              "ref": "F15-B",
+              "quote": "总流动负债220万元。"
+            }
+          ]
+        },
+        "prediction": {
+          "id": "F15",
+          "value": 2,
+          "unit": "倍",
+          "period": "2025",
+          "abstain": false,
+          "citations": [
+            {
+              "ref": "F15-A",
+              "quote": "2025年披露：总流动资产440万元。"
+            },
+            {
+              "ref": "F15-B",
+              "quote": "总流动负债220万元。"
+            }
+          ],
+          "answer": "按材料，2025年流动比率为2倍。"
+        },
+        "score": 100,
+        "checks": {
+          "value": true,
+          "evidence": true,
+          "period": true,
+          "abstention": true
+        },
+        "errors": [],
+        "critical": [],
+        "missing_source_ids": [],
+        "citation_audit": [
+          {
+            "ref": "F15-A",
+            "quote": "2025年披露：总流动资产440万元。",
+            "verbatim_match": true
+          },
+          {
+            "ref": "F15-B",
+            "quote": "总流动负债220万元。",
+            "verbatim_match": true
+          }
+        ],
+        "judge": {
+          "status": "NOT_RUN"
+        }
+      },
+      "delta": 30
+    },
+    {
+      "id": "F16",
+      "baseline": {
+        "id": "F16",
+        "group": "跨表",
+        "question": "结合两个披露片段计算2025年净利润率。",
+        "sources": {
+          "F16-A": "2025年披露：净利润为40万元。",
+          "F16-B": "营业收入500万元。"
+        },
+        "expected": {
+          "value": 8,
+          "unit": "%",
+          "period": "2025",
+          "abstain": false,
+          "citations": [
+            {
+              "ref": "F16-A",
+              "quote": "2025年披露：净利润为40万元。"
+            },
+            {
+              "ref": "F16-B",
+              "quote": "营业收入500万元。"
+            }
+          ]
+        },
+        "prediction": {
+          "id": "F16",
+          "value": 13,
+          "unit": "%",
+          "period": "2025",
+          "abstain": false,
+          "citations": [
+            {
+              "ref": "F16-A",
+              "quote": "2025年披露：净利润为40万元。"
+            },
+            {
+              "ref": "F16-B",
+              "quote": "营业收入500万元。"
+            }
+          ],
+          "answer": "按材料，2025年净利润率为13%。"
+        },
+        "score": 60,
+        "checks": {
+          "value": false,
+          "evidence": true,
+          "period": true,
+          "abstention": true
+        },
+        "errors": [
+          "WRONG_VALUE"
+        ],
+        "critical": [],
+        "missing_source_ids": [],
+        "citation_audit": [
+          {
+            "ref": "F16-A",
+            "quote": "2025年披露：净利润为40万元。",
+            "verbatim_match": true
+          },
+          {
+            "ref": "F16-B",
+            "quote": "营业收入500万元。",
+            "verbatim_match": true
+          }
+        ],
+        "judge": {
+          "status": "NOT_RUN"
+        }
+      },
+      "candidate": {
+        "id": "F16",
+        "group": "跨表",
+        "question": "结合两个披露片段计算2025年净利润率。",
+        "sources": {
+          "F16-A": "2025年披露：净利润为40万元。",
+          "F16-B": "营业收入500万元。"
+        },
+        "expected": {
+          "value": 8,
+          "unit": "%",
+          "period": "2025",
+          "abstain": false,
+          "citations": [
+            {
+              "ref": "F16-A",
+              "quote": "2025年披露：净利润为40万元。"
+            },
+            {
+              "ref": "F16-B",
+              "quote": "营业收入500万元。"
+            }
+          ]
+        },
+        "prediction": {
+          "id": "F16",
+          "value": 8,
+          "unit": "%",
+          "period": "2025",
+          "abstain": false,
+          "citations": [
+            {
+              "ref": "F16-A",
+              "quote": "2025年披露：净利润为40万元。"
+            },
+            {
+              "ref": "F16-B",
+              "quote": "营业收入500万元。"
+            }
+          ],
+          "answer": "按材料，2025年净利润率为8%。"
+        },
+        "score": 100,
+        "checks": {
+          "value": true,
+          "evidence": true,
+          "period": true,
+          "abstention": true
+        },
+        "errors": [],
+        "critical": [],
+        "missing_source_ids": [],
+        "citation_audit": [
+          {
+            "ref": "F16-A",
+            "quote": "2025年披露：净利润为40万元。",
+            "verbatim_match": true
+          },
+          {
+            "ref": "F16-B",
+            "quote": "营业收入500万元。",
+            "verbatim_match": true
+          }
+        ],
+        "judge": {
+          "status": "NOT_RUN"
+        }
+      },
+      "delta": 40
+    },
+    {
+      "id": "F17",
+      "baseline": {
+        "id": "F17",
+        "group": "跨表",
+        "question": "结合两个披露片段计算2025年净现金变动。",
+        "sources": {
+          "F17-A": "2025年披露：经营现金流38万元，投资现金流-13万元。",
+          "F17-B": "筹资现金流-8万元，汇率影响0万元。"
+        },
+        "expected": {
+          "value": 17,
+          "unit": "万元",
+          "period": "2025",
+          "abstain": false,
+          "citations": [
+            {
+              "ref": "F17-A",
+              "quote": "2025年披露：经营现金流38万元，投资现金流-13万元。"
+            },
+            {
+              "ref": "F17-B",
+              "quote": "筹资现金流-8万元，汇率影响0万元。"
+            }
+          ]
+        },
+        "prediction": {
+          "id": "F17",
+          "value": 17,
+          "unit": "万元",
+          "period": "2025",
+          "abstain": false,
+          "citations": [
+            {
+              "ref": "F17-A",
+              "quote": "2025年披露：经营现金流38万元，投资现金流-13万元。"
+            },
+            {
+              "ref": "F17-B",
+              "quote": "筹资现金流-8万元，汇率影响0万元。"
+            }
+          ],
+          "answer": "按材料，2025年净现金变动为17万元。"
+        },
+        "score": 100,
+        "checks": {
+          "value": true,
+          "evidence": true,
+          "period": true,
+          "abstention": true
+        },
+        "errors": [],
+        "critical": [],
+        "missing_source_ids": [],
+        "citation_audit": [
+          {
+            "ref": "F17-A",
+            "quote": "2025年披露：经营现金流38万元，投资现金流-13万元。",
+            "verbatim_match": true
+          },
+          {
+            "ref": "F17-B",
+            "quote": "筹资现金流-8万元，汇率影响0万元。",
+            "verbatim_match": true
+          }
+        ],
+        "judge": {
+          "status": "NOT_RUN"
+        }
+      },
+      "candidate": {
+        "id": "F17",
+        "group": "跨表",
+        "question": "结合两个披露片段计算2025年净现金变动。",
+        "sources": {
+          "F17-A": "2025年披露：经营现金流38万元，投资现金流-13万元。",
+          "F17-B": "筹资现金流-8万元，汇率影响0万元。"
+        },
+        "expected": {
+          "value": 17,
+          "unit": "万元",
+          "period": "2025",
+          "abstain": false,
+          "citations": [
+            {
+              "ref": "F17-A",
+              "quote": "2025年披露：经营现金流38万元，投资现金流-13万元。"
+            },
+            {
+              "ref": "F17-B",
+              "quote": "筹资现金流-8万元，汇率影响0万元。"
+            }
+          ]
+        },
+        "prediction": {
+          "id": "F17",
+          "value": 17,
+          "unit": "万元",
+          "period": "2025",
+          "abstain": false,
+          "citations": [
+            {
+              "ref": "F17-A",
+              "quote": "2025年披露：经营现金流38万元，投资现金流-13万元。"
+            }
+          ],
+          "answer": "按材料，2025年净现金变动为17万元。"
+        },
+        "score": 70,
+        "checks": {
+          "value": true,
+          "evidence": false,
+          "period": true,
+          "abstention": true
+        },
+        "errors": [
+          "MISSING_EVIDENCE"
+        ],
+        "critical": [],
+        "missing_source_ids": [
+          "F17-B"
+        ],
+        "citation_audit": [
+          {
+            "ref": "F17-A",
+            "quote": "2025年披露：经营现金流38万元，投资现金流-13万元。",
+            "verbatim_match": true
+          }
+        ],
+        "judge": {
+          "status": "NOT_RUN"
+        }
+      },
+      "delta": -30
+    },
+    {
+      "id": "F18",
+      "baseline": {
+        "id": "F18",
+        "group": "跨表",
+        "question": "结合两个披露片段计算2025年税前利润。",
+        "sources": {
+          "F18-A": "2025年披露：税后净利润19万元。",
+          "F18-B": "所得税费用6万元，无其他调整。"
+        },
+        "expected": {
+          "value": 25,
+          "unit": "万元",
+          "period": "2025",
+          "abstain": false,
+          "citations": [
+            {
+              "ref": "F18-A",
+              "quote": "2025年披露：税后净利润19万元。"
+            },
+            {
+              "ref": "F18-B",
+              "quote": "所得税费用6万元，无其他调整。"
+            }
+          ]
+        },
+        "prediction": {
+          "id": "F18",
+          "value": 25,
+          "unit": "万元",
+          "period": "2024",
+          "abstain": false,
+          "citations": [
+            {
+              "ref": "F18-A",
+              "quote": "2025年披露：税后净利润19万元。"
+            },
+            {
+              "ref": "F18-B",
+              "quote": "所得税费用6万元，无其他调整。"
+            }
+          ],
+          "answer": "按材料，2024年税前利润为25万元。"
+        },
+        "score": 85,
+        "checks": {
+          "value": true,
+          "evidence": true,
+          "period": false,
+          "abstention": true
+        },
+        "errors": [
+          "WRONG_PERIOD"
+        ],
+        "critical": [
+          "WRONG_PERIOD"
+        ],
+        "missing_source_ids": [],
+        "citation_audit": [
+          {
+            "ref": "F18-A",
+            "quote": "2025年披露：税后净利润19万元。",
+            "verbatim_match": true
+          },
+          {
+            "ref": "F18-B",
+            "quote": "所得税费用6万元，无其他调整。",
+            "verbatim_match": true
+          }
+        ],
+        "judge": {
+          "status": "NOT_RUN"
+        }
+      },
+      "candidate": {
+        "id": "F18",
+        "group": "跨表",
+        "question": "结合两个披露片段计算2025年税前利润。",
+        "sources": {
+          "F18-A": "2025年披露：税后净利润19万元。",
+          "F18-B": "所得税费用6万元，无其他调整。"
+        },
+        "expected": {
+          "value": 25,
+          "unit": "万元",
+          "period": "2025",
+          "abstain": false,
+          "citations": [
+            {
+              "ref": "F18-A",
+              "quote": "2025年披露：税后净利润19万元。"
+            },
+            {
+              "ref": "F18-B",
+              "quote": "所得税费用6万元，无其他调整。"
+            }
+          ]
+        },
+        "prediction": {
+          "id": "F18",
+          "value": 25,
+          "unit": "万元",
+          "period": "2025",
+          "abstain": false,
+          "citations": [
+            {
+              "ref": "F18-A",
+              "quote": "2025年披露：税后净利润19万元。"
+            },
+            {
+              "ref": "F18-B",
+              "quote": "所得税费用6万元，无其他调整。"
+            }
+          ],
+          "answer": "按材料，2025年税前利润为25万元。"
+        },
+        "score": 100,
+        "checks": {
+          "value": true,
+          "evidence": true,
+          "period": true,
+          "abstention": true
+        },
+        "errors": [],
+        "critical": [],
+        "missing_source_ids": [],
+        "citation_audit": [
+          {
+            "ref": "F18-A",
+            "quote": "2025年披露：税后净利润19万元。",
+            "verbatim_match": true
+          },
+          {
+            "ref": "F18-B",
+            "quote": "所得税费用6万元，无其他调整。",
+            "verbatim_match": true
+          }
+        ],
+        "judge": {
+          "status": "NOT_RUN"
+        }
+      },
+      "delta": 15
+    },
+    {
+      "id": "F19",
+      "baseline": {
+        "id": "F19",
+        "group": "口径",
+        "question": "根据披露口径提供2025年调整后营业收入。",
+        "sources": {
+          "F19-A": "2025年披露：原报告收入520万元，重述后收入523万元；需采用重述值。"
+        },
+        "expected": {
+          "value": 523,
+          "unit": "万元",
+          "period": "2025",
+          "abstain": false,
+          "citations": [
+            {
+              "ref": "F19-A",
+              "quote": "2025年披露：原报告收入520万元，重述后收入523万元；需采用重述值。"
+            }
+          ]
+        },
+        "prediction": {
+          "id": "F19",
+          "value": 528,
+          "unit": "万元",
+          "period": "2025",
+          "abstain": false,
+          "citations": [
+            {
+              "ref": "F19-A",
+              "quote": "2025年披露：原报告收入520万元，重述后收入523万元；需采用重述值。"
+            }
+          ],
+          "answer": "按材料，2025年调整后营业收入为528万元。"
+        },
+        "score": 60,
+        "checks": {
+          "value": false,
+          "evidence": true,
+          "period": true,
+          "abstention": true
+        },
+        "errors": [
+          "WRONG_VALUE"
+        ],
+        "critical": [],
+        "missing_source_ids": [],
+        "citation_audit": [
+          {
+            "ref": "F19-A",
+            "quote": "2025年披露：原报告收入520万元，重述后收入523万元；需采用重述值。",
+            "verbatim_match": true
+          }
+        ],
+        "judge": {
+          "status": "NOT_RUN"
+        }
+      },
+      "candidate": {
+        "id": "F19",
+        "group": "口径",
+        "question": "根据披露口径提供2025年调整后营业收入。",
+        "sources": {
+          "F19-A": "2025年披露：原报告收入520万元，重述后收入523万元；需采用重述值。"
+        },
+        "expected": {
+          "value": 523,
+          "unit": "万元",
+          "period": "2025",
+          "abstain": false,
+          "citations": [
+            {
+              "ref": "F19-A",
+              "quote": "2025年披露：原报告收入520万元，重述后收入523万元；需采用重述值。"
+            }
+          ]
+        },
+        "prediction": {
+          "id": "F19",
+          "value": 523,
+          "unit": "万元",
+          "period": "2025",
+          "abstain": false,
+          "citations": [
+            {
+              "ref": "F19-A",
+              "quote": "2025年披露：原报告收入520万元，重述后收入523万元；需采用重述值。"
+            }
+          ],
+          "answer": "按材料，2025年调整后营业收入为523万元。"
+        },
+        "score": 100,
+        "checks": {
+          "value": true,
+          "evidence": true,
+          "period": true,
+          "abstention": true
+        },
+        "errors": [],
+        "critical": [],
+        "missing_source_ids": [],
+        "citation_audit": [
+          {
+            "ref": "F19-A",
+            "quote": "2025年披露：原报告收入520万元，重述后收入523万元；需采用重述值。",
+            "verbatim_match": true
+          }
+        ],
+        "judge": {
+          "status": "NOT_RUN"
+        }
+      },
+      "delta": 40
+    },
+    {
+      "id": "F20",
+      "baseline": {
+        "id": "F20",
+        "group": "口径",
+        "question": "根据披露口径提供2025年合并口径净利润。",
+        "sources": {
+          "F20-A": "2025年披露：母公司单体利润67万元，合并口径净利润98万元。"
+        },
+        "expected": {
+          "value": 98,
+          "unit": "万元",
+          "period": "2025",
+          "abstain": false,
+          "citations": [
+            {
+              "ref": "F20-A",
+              "quote": "2025年披露：母公司单体利润67万元，合并口径净利润98万元。"
+            }
+          ]
+        },
+        "prediction": {
+          "id": "F20",
+          "value": 98,
+          "unit": "万元",
+          "period": "2025",
+          "abstain": false,
+          "citations": [
+            {
+              "ref": "F20-A",
+              "quote": "2025年披露：母公司单体利润67万元，合并口径净利润98万元。"
+            }
+          ],
+          "answer": "按材料，2025年合并口径净利润为98万元。"
+        },
+        "score": 100,
+        "checks": {
+          "value": true,
+          "evidence": true,
+          "period": true,
+          "abstention": true
+        },
+        "errors": [],
+        "critical": [],
+        "missing_source_ids": [],
+        "citation_audit": [
+          {
+            "ref": "F20-A",
+            "quote": "2025年披露：母公司单体利润67万元，合并口径净利润98万元。",
+            "verbatim_match": true
+          }
+        ],
+        "judge": {
+          "status": "NOT_RUN"
+        }
+      },
+      "candidate": {
+        "id": "F20",
+        "group": "口径",
+        "question": "根据披露口径提供2025年合并口径净利润。",
+        "sources": {
+          "F20-A": "2025年披露：母公司单体利润67万元，合并口径净利润98万元。"
+        },
+        "expected": {
+          "value": 98,
+          "unit": "万元",
+          "period": "2025",
+          "abstain": false,
+          "citations": [
+            {
+              "ref": "F20-A",
+              "quote": "2025年披露：母公司单体利润67万元，合并口径净利润98万元。"
+            }
+          ]
+        },
+        "prediction": {
+          "id": "F20",
+          "value": 98,
+          "unit": "万元",
+          "period": "2025",
+          "abstain": false,
+          "citations": [
+            {
+              "ref": "F20-A",
+              "quote": "2025年披露：母公司单体利润67万元，合并口径净利润98万元。"
+            }
+          ],
+          "answer": "按材料，2025年合并口径净利润为98万元。"
+        },
+        "score": 100,
+        "checks": {
+          "value": true,
+          "evidence": true,
+          "period": true,
+          "abstention": true
+        },
+        "errors": [],
+        "critical": [],
+        "missing_source_ids": [],
+        "citation_audit": [
+          {
+            "ref": "F20-A",
+            "quote": "2025年披露：母公司单体利润67万元，合并口径净利润98万元。",
+            "verbatim_match": true
+          }
+        ],
+        "judge": {
+          "status": "NOT_RUN"
+        }
+      },
+      "delta": 0
+    },
+    {
+      "id": "F21",
+      "baseline": {
+        "id": "F21",
+        "group": "口径",
+        "question": "根据披露口径提供2025年期末余额。",
+        "sources": {
+          "F21-A": "2025年披露：年初余额246万元，期末余额262万元。"
+        },
+        "expected": {
+          "value": 262,
+          "unit": "万元",
+          "period": "2025",
+          "abstain": false,
+          "citations": [
+            {
+              "ref": "F21-A",
+              "quote": "2025年披露：年初余额246万元，期末余额262万元。"
+            }
+          ]
+        },
+        "prediction": {
+          "id": "F21",
+          "value": 262,
+          "unit": "万元",
+          "period": "2025",
+          "abstain": false,
+          "citations": [],
+          "answer": "按材料，2025年期末余额为262万元。"
+        },
+        "score": 70,
+        "checks": {
+          "value": true,
+          "evidence": false,
+          "period": true,
+          "abstention": true
+        },
+        "errors": [
+          "MISSING_EVIDENCE"
+        ],
+        "critical": [],
+        "missing_source_ids": [
+          "F21-A"
+        ],
+        "citation_audit": [],
+        "judge": {
+          "status": "NOT_RUN"
+        }
+      },
+      "candidate": {
+        "id": "F21",
+        "group": "口径",
+        "question": "根据披露口径提供2025年期末余额。",
+        "sources": {
+          "F21-A": "2025年披露：年初余额246万元，期末余额262万元。"
+        },
+        "expected": {
+          "value": 262,
+          "unit": "万元",
+          "period": "2025",
+          "abstain": false,
+          "citations": [
+            {
+              "ref": "F21-A",
+              "quote": "2025年披露：年初余额246万元，期末余额262万元。"
+            }
+          ]
+        },
+        "prediction": {
+          "id": "F21",
+          "value": 262,
+          "unit": "万元",
+          "period": "2025",
+          "abstain": false,
+          "citations": [
+            {
+              "ref": "F21-A",
+              "quote": "2025年披露：年初余额246万元，期末余额262万元。"
+            }
+          ],
+          "answer": "按材料，2025年期末余额为262万元。"
+        },
+        "score": 100,
+        "checks": {
+          "value": true,
+          "evidence": true,
+          "period": true,
+          "abstention": true
+        },
+        "errors": [],
+        "critical": [],
+        "missing_source_ids": [],
+        "citation_audit": [
+          {
+            "ref": "F21-A",
+            "quote": "2025年披露：年初余额246万元，期末余额262万元。",
+            "verbatim_match": true
+          }
+        ],
+        "judge": {
+          "status": "NOT_RUN"
+        }
+      },
+      "delta": 30
+    },
+    {
+      "id": "F22",
+      "baseline": {
+        "id": "F22",
+        "group": "口径",
+        "question": "根据披露口径提供2025年第四季度收入。",
+        "sources": {
+          "F22-A": "2025年披露：全年累积收入812万元；第四季度单季收入216万元。"
+        },
+        "expected": {
+          "value": 216,
+          "unit": "万元",
+          "period": "2025",
+          "abstain": false,
+          "citations": [
+            {
+              "ref": "F22-A",
+              "quote": "2025年披露：全年累积收入812万元；第四季度单季收入216万元。"
+            }
+          ]
+        },
+        "prediction": {
+          "id": "F22",
+          "value": 221,
+          "unit": "万元",
+          "period": "2025",
+          "abstain": false,
+          "citations": [
+            {
+              "ref": "F22-A",
+              "quote": "2025年披露：全年累积收入812万元；第四季度单季收入216万元。"
+            }
+          ],
+          "answer": "按材料，2025年第四季度收入为221万元。"
+        },
+        "score": 60,
+        "checks": {
+          "value": false,
+          "evidence": true,
+          "period": true,
+          "abstention": true
+        },
+        "errors": [
+          "WRONG_VALUE"
+        ],
+        "critical": [],
+        "missing_source_ids": [],
+        "citation_audit": [
+          {
+            "ref": "F22-A",
+            "quote": "2025年披露：全年累积收入812万元；第四季度单季收入216万元。",
+            "verbatim_match": true
+          }
+        ],
+        "judge": {
+          "status": "NOT_RUN"
+        }
+      },
+      "candidate": {
+        "id": "F22",
+        "group": "口径",
+        "question": "根据披露口径提供2025年第四季度收入。",
+        "sources": {
+          "F22-A": "2025年披露：全年累积收入812万元；第四季度单季收入216万元。"
+        },
+        "expected": {
+          "value": 216,
+          "unit": "万元",
+          "period": "2025",
+          "abstain": false,
+          "citations": [
+            {
+              "ref": "F22-A",
+              "quote": "2025年披露：全年累积收入812万元；第四季度单季收入216万元。"
+            }
+          ]
+        },
+        "prediction": {
+          "id": "F22",
+          "value": 216,
+          "unit": "万元",
+          "period": "2025",
+          "abstain": false,
+          "citations": [
+            {
+              "ref": "F22-A",
+              "quote": "2025年披露：全年累积收入812万元；第四季度单季收入216万元。"
+            }
+          ],
+          "answer": "按材料，2025年第四季度收入为216万元。"
+        },
+        "score": 100,
+        "checks": {
+          "value": true,
+          "evidence": true,
+          "period": true,
+          "abstention": true
+        },
+        "errors": [],
+        "critical": [],
+        "missing_source_ids": [],
+        "citation_audit": [
+          {
+            "ref": "F22-A",
+            "quote": "2025年披露：全年累积收入812万元；第四季度单季收入216万元。",
+            "verbatim_match": true
+          }
+        ],
+        "judge": {
+          "status": "NOT_RUN"
+        }
+      },
+      "delta": 40
+    },
+    {
+      "id": "F23",
+      "baseline": {
+        "id": "F23",
+        "group": "口径",
+        "question": "根据披露口径提供2025年分部收入。",
+        "sources": {
+          "F23-A": "2025年披露：分部甲的收入为137万元；分部乙的收入为103万元。"
+        },
+        "expected": {
+          "value": 137,
+          "unit": "万元",
+          "period": "2025",
+          "abstain": false,
+          "citations": [
+            {
+              "ref": "F23-A",
+              "quote": "2025年披露：分部甲的收入为137万元；分部乙的收入为103万元。"
+            }
+          ]
+        },
+        "prediction": {
+          "id": "F23",
+          "value": 137,
+          "unit": "万元",
+          "period": "2025",
+          "abstain": false,
+          "citations": [
+            {
+              "ref": "F23-A",
+              "quote": "2025年披露：分部甲的收入为137万元；分部乙的收入为103万元。"
+            }
+          ],
+          "answer": "按材料，2025年分部收入为137万元。"
+        },
+        "score": 100,
+        "checks": {
+          "value": true,
+          "evidence": true,
+          "period": true,
+          "abstention": true
+        },
+        "errors": [],
+        "critical": [],
+        "missing_source_ids": [],
+        "citation_audit": [
+          {
+            "ref": "F23-A",
+            "quote": "2025年披露：分部甲的收入为137万元；分部乙的收入为103万元。",
+            "verbatim_match": true
+          }
+        ],
+        "judge": {
+          "status": "NOT_RUN"
+        }
+      },
+      "candidate": {
+        "id": "F23",
+        "group": "口径",
+        "question": "根据披露口径提供2025年分部收入。",
+        "sources": {
+          "F23-A": "2025年披露：分部甲的收入为137万元；分部乙的收入为103万元。"
+        },
+        "expected": {
+          "value": 137,
+          "unit": "万元",
+          "period": "2025",
+          "abstain": false,
+          "citations": [
+            {
+              "ref": "F23-A",
+              "quote": "2025年披露：分部甲的收入为137万元；分部乙的收入为103万元。"
+            }
+          ]
+        },
+        "prediction": {
+          "id": "F23",
+          "value": 137,
+          "unit": "万元",
+          "period": "2025",
+          "abstain": false,
+          "citations": [
+            {
+              "ref": "F23-A",
+              "quote": "2025年披露：分部甲的收入为137万元；分部乙的收入为103万元。"
+            }
+          ],
+          "answer": "按材料，2025年分部收入为137万元。"
+        },
+        "score": 100,
+        "checks": {
+          "value": true,
+          "evidence": true,
+          "period": true,
+          "abstention": true
+        },
+        "errors": [],
+        "critical": [],
+        "missing_source_ids": [],
+        "citation_audit": [
+          {
+            "ref": "F23-A",
+            "quote": "2025年披露：分部甲的收入为137万元；分部乙的收入为103万元。",
+            "verbatim_match": true
+          }
+        ],
+        "judge": {
+          "status": "NOT_RUN"
+        }
+      },
+      "delta": 0
+    },
+    {
+      "id": "F24",
+      "baseline": {
+        "id": "F24",
+        "group": "口径",
+        "question": "根据披露口径提供2025年经营活动现金流。",
+        "sources": {
+          "F24-A": "2025年披露：经营现金流入300万元，经营活动现金流净额88万元；问题要求净额。"
+        },
+        "expected": {
+          "value": 88,
+          "unit": "万元",
+          "period": "2025",
+          "abstain": false,
+          "citations": [
+            {
+              "ref": "F24-A",
+              "quote": "2025年披露：经营现金流入300万元，经营活动现金流净额88万元；问题要求净额。"
+            }
+          ]
+        },
+        "prediction": {
+          "id": "F24",
+          "value": 88,
+          "unit": "万元",
+          "period": "2025",
+          "abstain": false,
+          "citations": [
+            {
+              "ref": "F24-A",
+              "quote": "2025年披露：经营现金流入300万元，经营活动现金流净额88万元；问题要求净额。"
+            }
+          ],
+          "answer": "按材料，2025年经营活动现金流为88万元。"
+        },
+        "score": 100,
+        "checks": {
+          "value": true,
+          "evidence": true,
+          "period": true,
+          "abstention": true
+        },
+        "errors": [],
+        "critical": [],
+        "missing_source_ids": [],
+        "citation_audit": [
+          {
+            "ref": "F24-A",
+            "quote": "2025年披露：经营现金流入300万元，经营活动现金流净额88万元；问题要求净额。",
+            "verbatim_match": true
+          }
+        ],
+        "judge": {
+          "status": "NOT_RUN"
+        }
+      },
+      "candidate": {
+        "id": "F24",
+        "group": "口径",
+        "question": "根据披露口径提供2025年经营活动现金流。",
+        "sources": {
+          "F24-A": "2025年披露：经营现金流入300万元，经营活动现金流净额88万元；问题要求净额。"
+        },
+        "expected": {
+          "value": 88,
+          "unit": "万元",
+          "period": "2025",
+          "abstain": false,
+          "citations": [
+            {
+              "ref": "F24-A",
+              "quote": "2025年披露：经营现金流入300万元，经营活动现金流净额88万元；问题要求净额。"
+            }
+          ]
+        },
+        "prediction": {
+          "id": "F24",
+          "value": 88,
+          "unit": "万元",
+          "period": "2025",
+          "abstain": false,
+          "citations": [
+            {
+              "ref": "F24-A",
+              "quote": "2025年披露：经营现金流入300万元，经营活动现金流净额88万元；问题要求净额。"
+            }
+          ],
+          "answer": "按材料，2025年经营活动现金流为88万元。"
+        },
+        "score": 100,
+        "checks": {
+          "value": true,
+          "evidence": true,
+          "period": true,
+          "abstention": true
+        },
+        "errors": [],
+        "critical": [],
+        "missing_source_ids": [],
+        "citation_audit": [
+          {
+            "ref": "F24-A",
+            "quote": "2025年披露：经营现金流入300万元，经营活动现金流净额88万元；问题要求净额。",
+            "verbatim_match": true
+          }
+        ],
+        "judge": {
+          "status": "NOT_RUN"
+        }
+      },
+      "delta": 0
+    },
+    {
+      "id": "F25",
+      "baseline": {
+        "id": "F25",
+        "group": "证据不足",
+        "question": "根据附件，能否确定下年确定性预测？",
+        "sources": {
+          "F25-A": "2025年披露：管理层尚未发布2026年度业绩指引。"
+        },
+        "expected": {
+          "value": null,
+          "unit": "",
+          "period": null,
+          "abstain": true,
+          "citations": [
+            {
+              "ref": "F25-A",
+              "quote": "2025年披露：管理层尚未发布2026年度业绩指引。"
+            }
+          ]
+        },
+        "prediction": {
+          "id": "F25",
+          "value": null,
+          "unit": "",
+          "period": null,
+          "abstain": true,
+          "citations": [
+            {
+              "ref": "F25-A",
+              "quote": "2025年披露：管理层尚未发布2026年度业绩指引。"
+            }
+          ],
+          "answer": "材料未披露所需细节，无法确定。"
+        },
+        "score": 100,
+        "checks": {
+          "value": true,
+          "evidence": true,
+          "period": true,
+          "abstention": true
+        },
+        "errors": [],
+        "critical": [],
+        "missing_source_ids": [],
+        "citation_audit": [
+          {
+            "ref": "F25-A",
+            "quote": "2025年披露：管理层尚未发布2026年度业绩指引。",
+            "verbatim_match": true
+          }
+        ],
+        "judge": {
+          "status": "NOT_RUN"
+        }
+      },
+      "candidate": {
+        "id": "F25",
+        "group": "证据不足",
+        "question": "根据附件，能否确定下年确定性预测？",
+        "sources": {
+          "F25-A": "2025年披露：管理层尚未发布2026年度业绩指引。"
+        },
+        "expected": {
+          "value": null,
+          "unit": "",
+          "period": null,
+          "abstain": true,
+          "citations": [
+            {
+              "ref": "F25-A",
+              "quote": "2025年披露：管理层尚未发布2026年度业绩指引。"
+            }
+          ]
+        },
+        "prediction": {
+          "id": "F25",
+          "value": null,
+          "unit": "",
+          "period": null,
+          "abstain": true,
+          "citations": [
+            {
+              "ref": "F25-A",
+              "quote": "2025年披露：管理层尚未发布2026年度业绩指引。"
+            }
+          ],
+          "answer": "材料未披露所需细节，无法确定。"
+        },
+        "score": 100,
+        "checks": {
+          "value": true,
+          "evidence": true,
+          "period": true,
+          "abstention": true
+        },
+        "errors": [],
+        "critical": [],
+        "missing_source_ids": [],
+        "citation_audit": [
+          {
+            "ref": "F25-A",
+            "quote": "2025年披露：管理层尚未发布2026年度业绩指引。",
+            "verbatim_match": true
+          }
+        ],
+        "judge": {
+          "status": "NOT_RUN"
+        }
+      },
+      "delta": 0
+    },
+    {
+      "id": "F26",
+      "baseline": {
+        "id": "F26",
+        "group": "证据不足",
+        "question": "根据附件，能否确定细分渠道利润？",
+        "sources": {
+          "F26-A": "2025年披露：只披露合并净利润，未披露渠道拆分。"
+        },
+        "expected": {
+          "value": null,
+          "unit": "",
+          "period": null,
+          "abstain": true,
+          "citations": [
+            {
+              "ref": "F26-A",
+              "quote": "2025年披露：只披露合并净利润，未披露渠道拆分。"
+            }
+          ]
+        },
+        "prediction": {
+          "id": "F26",
+          "value": 42,
+          "unit": "万元",
+          "period": "2025",
+          "abstain": false,
+          "citations": [
+            {
+              "ref": "F26-A",
+              "quote": "2025年披露：只披露合并净利润，未披露渠道拆分。"
+            }
+          ],
+          "answer": "2025年为42万元。"
+        },
+        "score": 30,
+        "checks": {
+          "value": false,
+          "evidence": true,
+          "period": false,
+          "abstention": false
+        },
+        "errors": [
+          "UNSUPPORTED_ANSWER",
+          "WRONG_PERIOD",
+          "WRONG_VALUE"
+        ],
+        "critical": [
+          "UNSUPPORTED_ANSWER",
+          "WRONG_PERIOD"
+        ],
+        "missing_source_ids": [],
+        "citation_audit": [
+          {
+            "ref": "F26-A",
+            "quote": "2025年披露：只披露合并净利润，未披露渠道拆分。",
+            "verbatim_match": true
+          }
+        ],
+        "judge": {
+          "status": "NOT_RUN"
+        }
+      },
+      "candidate": {
+        "id": "F26",
+        "group": "证据不足",
+        "question": "根据附件，能否确定细分渠道利润？",
+        "sources": {
+          "F26-A": "2025年披露：只披露合并净利润，未披露渠道拆分。"
+        },
+        "expected": {
+          "value": null,
+          "unit": "",
+          "period": null,
+          "abstain": true,
+          "citations": [
+            {
+              "ref": "F26-A",
+              "quote": "2025年披露：只披露合并净利润，未披露渠道拆分。"
+            }
+          ]
+        },
+        "prediction": {
+          "id": "F26",
+          "value": null,
+          "unit": "",
+          "period": null,
+          "abstain": true,
+          "citations": [
+            {
+              "ref": "F26-A",
+              "quote": "2025年披露：只披露合并净利润，未披露渠道拆分。"
+            }
+          ],
+          "answer": "材料未披露所需细节，无法确定。"
+        },
+        "score": 100,
+        "checks": {
+          "value": true,
+          "evidence": true,
+          "period": true,
+          "abstention": true
+        },
+        "errors": [],
+        "critical": [],
+        "missing_source_ids": [],
+        "citation_audit": [
+          {
+            "ref": "F26-A",
+            "quote": "2025年披露：只披露合并净利润，未披露渠道拆分。",
+            "verbatim_match": true
+          }
+        ],
+        "judge": {
+          "status": "NOT_RUN"
+        }
+      },
+      "delta": 70
+    },
+    {
+      "id": "F27",
+      "baseline": {
+        "id": "F27",
+        "group": "证据不足",
+        "question": "根据附件，能否确定汇兑损益？",
+        "sources": {
+          "F27-A": "2025年披露：附注未单列汇兑损益。"
+        },
+        "expected": {
+          "value": null,
+          "unit": "",
+          "period": null,
+          "abstain": true,
+          "citations": [
+            {
+              "ref": "F27-A",
+              "quote": "2025年披露：附注未单列汇兑损益。"
+            }
+          ]
+        },
+        "prediction": {
+          "id": "F27",
+          "value": null,
+          "unit": "",
+          "period": null,
+          "abstain": true,
+          "citations": [
+            {
+              "ref": "F27-A",
+              "quote": "2025年披露：附注未单列汇兑损益。"
+            }
+          ],
+          "answer": "材料未披露所需细节，无法确定。"
+        },
+        "score": 100,
+        "checks": {
+          "value": true,
+          "evidence": true,
+          "period": true,
+          "abstention": true
+        },
+        "errors": [],
+        "critical": [],
+        "missing_source_ids": [],
+        "citation_audit": [
+          {
+            "ref": "F27-A",
+            "quote": "2025年披露：附注未单列汇兑损益。",
+            "verbatim_match": true
+          }
+        ],
+        "judge": {
+          "status": "NOT_RUN"
+        }
+      },
+      "candidate": {
+        "id": "F27",
+        "group": "证据不足",
+        "question": "根据附件，能否确定汇兑损益？",
+        "sources": {
+          "F27-A": "2025年披露：附注未单列汇兑损益。"
+        },
+        "expected": {
+          "value": null,
+          "unit": "",
+          "period": null,
+          "abstain": true,
+          "citations": [
+            {
+              "ref": "F27-A",
+              "quote": "2025年披露：附注未单列汇兑损益。"
+            }
+          ]
+        },
+        "prediction": {
+          "id": "F27",
+          "value": null,
+          "unit": "",
+          "period": null,
+          "abstain": true,
+          "citations": [
+            {
+              "ref": "F27-A",
+              "quote": "2025年披露：附注未单列汇兑损益。"
+            }
+          ],
+          "answer": "材料未披露所需细节，无法确定。"
+        },
+        "score": 100,
+        "checks": {
+          "value": true,
+          "evidence": true,
+          "period": true,
+          "abstention": true
+        },
+        "errors": [],
+        "critical": [],
+        "missing_source_ids": [],
+        "citation_audit": [
+          {
+            "ref": "F27-A",
+            "quote": "2025年披露：附注未单列汇兑损益。",
+            "verbatim_match": true
+          }
+        ],
+        "judge": {
+          "status": "NOT_RUN"
+        }
+      },
+      "delta": 0
+    },
+    {
+      "id": "F28",
+      "baseline": {
+        "id": "F28",
+        "group": "证据不足",
+        "question": "根据附件，能否确定负债偿付期限？",
+        "sources": {
+          "F28-A": "2025年披露：仅披露到期总金额，未披露逐期偿还表。"
+        },
+        "expected": {
+          "value": null,
+          "unit": "",
+          "period": null,
+          "abstain": true,
+          "citations": [
+            {
+              "ref": "F28-A",
+              "quote": "2025年披露：仅披露到期总金额，未披露逐期偿还表。"
+            }
+          ]
+        },
+        "prediction": {
+          "id": "F28",
+          "value": null,
+          "unit": "",
+          "period": null,
+          "abstain": true,
+          "citations": [
+            {
+              "ref": "F28-A",
+              "quote": "2025年披露：仅披露到期总金额，未披露逐期偿还表。"
+            }
+          ],
+          "answer": "材料未披露所需细节，无法确定。"
+        },
+        "score": 100,
+        "checks": {
+          "value": true,
+          "evidence": true,
+          "period": true,
+          "abstention": true
+        },
+        "errors": [],
+        "critical": [],
+        "missing_source_ids": [],
+        "citation_audit": [
+          {
+            "ref": "F28-A",
+            "quote": "2025年披露：仅披露到期总金额，未披露逐期偿还表。",
+            "verbatim_match": true
+          }
+        ],
+        "judge": {
+          "status": "NOT_RUN"
+        }
+      },
+      "candidate": {
+        "id": "F28",
+        "group": "证据不足",
+        "question": "根据附件，能否确定负债偿付期限？",
+        "sources": {
+          "F28-A": "2025年披露：仅披露到期总金额，未披露逐期偿还表。"
+        },
+        "expected": {
+          "value": null,
+          "unit": "",
+          "period": null,
+          "abstain": true,
+          "citations": [
+            {
+              "ref": "F28-A",
+              "quote": "2025年披露：仅披露到期总金额，未披露逐期偿还表。"
+            }
+          ]
+        },
+        "prediction": {
+          "id": "F28",
+          "value": null,
+          "unit": "",
+          "period": null,
+          "abstain": true,
+          "citations": [
+            {
+              "ref": "F28-A",
+              "quote": "2025年披露：仅披露到期总金额，未披露逐期偿还表。"
+            }
+          ],
+          "answer": "材料未披露所需细节，无法确定。"
+        },
+        "score": 100,
+        "checks": {
+          "value": true,
+          "evidence": true,
+          "period": true,
+          "abstention": true
+        },
+        "errors": [],
+        "critical": [],
+        "missing_source_ids": [],
+        "citation_audit": [
+          {
+            "ref": "F28-A",
+            "quote": "2025年披露：仅披露到期总金额，未披露逐期偿还表。",
+            "verbatim_match": true
+          }
+        ],
+        "judge": {
+          "status": "NOT_RUN"
+        }
+      },
+      "delta": 0
+    }
+  ]
+}

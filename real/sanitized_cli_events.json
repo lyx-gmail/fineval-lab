@@ -1,0 +1,53 @@
+{
+  "direct": {
+    "event_counts": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed": 1,
+      "item:agent_message": 1,
+      "turn.completed": 1
+    },
+    "usage": {
+      "input_tokens": 21686,
+      "cached_input_tokens": 9600,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 482,
+      "reasoning_output_tokens": 0
+    },
+    "final_sha256": "6ea3fbf665d2ed25a7a7c71aa0e2a0a18545a8f680cbe459dd128647a7d70f70"
+  },
+  "verified": {
+    "event_counts": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed": 1,
+      "item:agent_message": 1,
+      "turn.completed": 1
+    },
+    "usage": {
+      "input_tokens": 21714,
+      "cached_input_tokens": 9600,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 686,
+      "reasoning_output_tokens": 0
+    },
+    "final_sha256": "0b9b587ef6e567e8337944e97eea7a1631f50f0cb1e93ff8fef591647abdade7"
+  },
+  "judge": {
+    "event_counts": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed": 1,
+      "item:agent_message": 1,
+      "turn.completed": 1
+    },
+    "usage": {
+      "input_tokens": 23175,
+      "cached_input_tokens": 9600,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 1270,
+      "reasoning_output_tokens": 0
+    },
+    "final_sha256": "2c95c8763754b37f281af9e2e68e9730cbb864759d3cc1668c4e2f4d4a200744"
+  }
+}
